@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libgp49",
+    srcs: ["libgp49.c"],
+    compile_multilib: "64",
+    vendor: true,
+}
