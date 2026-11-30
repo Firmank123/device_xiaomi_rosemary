@@ -76,8 +76,8 @@ void set_dalvik_heap() {
     property_override(HEAPMINFREE_PROP, dhi->heapminfree);
     property_override(HEAPMAXFREE_PROP, dhi->heapmaxfree);
 
-    property_override("ro.lmk.thrashing_limit", ram > GB(5) ? "55" : "30", true);
-    property_override("ro.lmk.swap_free_low_percentage", ram > GB(5) ? "15" : "20", true);
+    property_override("ro.lmk.thrashing_limit", ram > GB(5) ? "55" : "50", true);
+    property_override("ro.lmk.swap_free_low_percentage", ram > GB(5) ? "15" : "10", true);
     property_override("dalvik.vm.dex2oat-threads", "6", true);
     property_override("dalvik.vm.dex2oat-cpu-set", "0,1,2,3,4,5", true);
     property_override("dalvik.vm.background-dex2oat-threads", "4", true);

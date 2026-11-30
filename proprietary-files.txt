@@ -1140,13 +1140,11 @@ vendor/etc/slp_conf
 vendor/lib64/hw/gatekeeper.beanpod.so
 vendor/lib64/hw/libSoftGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.default.so
 
-# Graphics
+# Graphics (Mali r49p1-03bet0 from gale OS2.0.208.0.VGPMIXM; pure native r49 Vulkan HAL without vkshim)
 vendor/lib/egl/egl.cfg
 vendor/lib64/arm.graphics-V1-ndk_platform.so
-vendor/lib64/egl/libGLES_mali.so
-vendor/lib64/hw/vulkan.mt6785.so
-vendor/lib64/hw/vulkan.pixelbc.so
-vendor/lib64/hw/vulkan.r49.so
+vendor/lib64/egl/libGLES_mali.so|5ef1e6d076038e09aba97b2c4d039b436a94b699
+vendor/lib64/hw/vulkan.mt6785.so|d7fcc20b828a7a8901e046fd4c8ad1eb26799c7d
 vendor/lib64/egl/libGLES_meow.so
 vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
@@ -1155,13 +1153,13 @@ vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
-vendor/lib64/libOpenCL.so
+vendor/lib64/libOpenCL.so|eeedcf1201582eaaf327214d0d14504b6ec61930
 vendor/lib64/libappgamepq.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libgamehdr.so
 vendor/lib64/libged.so
 vendor/lib64/libgpu_aux.so
-vendor/lib64/libgpd9.so
+vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
 vendor/lib64/libgpud.so
 vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
