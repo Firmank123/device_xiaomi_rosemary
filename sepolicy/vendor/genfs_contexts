@@ -11,6 +11,7 @@ genfscon sysfs /devices/platform/fingerprint                                    
 # GPU
 genfscon proc /mtk_mali/utilization u:object_r:proc_gpu:s0
 genfscon proc /gpufreq/gpufreq_opp_dump u:object_r:proc_gpu:s0
+genfscon sysfs /module/mali_kbase/parameters/large_page_conf u:object_r:sysfs_gpu:s0
 
 # DRAM
 genfscon sysfs /bus/platform/drivers/emi_clk_test/read_dram_data_rate u:object_r:vendor_sysfs_dram:s0

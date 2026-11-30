@@ -29,6 +29,7 @@ from extract_utils.utils import (
 )
 
 namespace_imports = [
+    'device/xiaomi/rosemary',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'hardware/xiaomi',
@@ -177,6 +178,13 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmtkcam_3rdparty.customer.so',
     ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
+    'vendor/lib64/hw/vulkan.mt6785.so': blob_fixup()
+        .fix_soname()
+        # Relocate DT_RELR from 0x3b8 to 0x40000 after patchelf SONAME update
+        .binary_regex_replace(
+            b'\x24\x00\x00\x00\x00\x00\x00\x00\xb8\x03\x00\x00\x00\x00\x00\x00',
+            b'\x24\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00',
+        ),
     'vendor/lib64/libdlbdsservice.so': blob_fixup()
         .replace_needed("libstagefright_foundation.so", "libstagefright_foundation-v33.so"),
 }  # fmt: skip

@@ -1142,7 +1142,6 @@ vendor/lib64/hw/libSoftGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.default.
 # Graphics
 vendor/lib/egl/egl.cfg
 vendor/lib64/arm.graphics-V1-ndk_platform.so
-vendor/lib64/egl/libGLES_mali.so;SYMLINK=vendor/lib64/hw/vulkan.mt6785.so
 vendor/lib64/egl/libGLES_meow.so
 vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
@@ -1151,7 +1150,6 @@ vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
-vendor/lib64/libOpenCL.so
 vendor/lib64/libappgamepq.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libgamehdr.so
@@ -1167,6 +1165,12 @@ vendor/lib64/mt6785/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/mt6785/libmcv_runtime.mtk.so;SYMLINK=vendor/lib64/libmcv_runtime.mtk.so
 vendor/lib64/mt6785/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
+
+# Graphics - from gale OS2.0.208.0.VGPMIXM
+vendor/lib64/egl/libGLES_mali.so|5ef1e6d076038e09aba97b2c4d039b436a94b699
+vendor/lib64/hw/vulkan.mt6785.so|d7fcc20b828a7a8901e046fd4c8ad1eb26799c7d|50361486ba8610a17b37a5ae36933bef40d7d982
+vendor/lib64/libOpenCL.so|eeedcf1201582eaaf327214d0d14504b6ec61930
+vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
 
 # HotwordEnrollment
 product/priv-app/HotwordEnrollmentOKGoogleCORTEXM4/HotwordEnrollmentOKGoogleCORTEXM4.apk
