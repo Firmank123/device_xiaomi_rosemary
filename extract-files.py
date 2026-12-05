@@ -156,8 +156,6 @@ blob_fixups: blob_fixups_user_type = {
          .add_needed('libcutils.so'),
     ('vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so', 'vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron') : blob_fixup()
          .add_needed('libbase_shim.so'),
-    'vendor/lib64/hw/hwcomposer.mt6785.so' : blob_fixup()
-         .add_needed('libprocessgroup_shim.so'),
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
         .replace_needed('libvendor.goodix.hardware.biometrics.fingerprint@2.1.so', 'vendor.goodix.hardware.biometrics.fingerprint@2.1.so'),
     ('vendor/lib64/libMiVideoFilter.so'): blob_fixup()
@@ -178,6 +176,13 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmtkcam_3rdparty.customer.so',
     ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
+    'vendor/lib64/hw/mapper.mediatek.so': blob_fixup()
+        # NOP __android_log_print in GrallocMapperV5::getMetadata() to silence
+        # unsupported metadata query (Mapper error: 7) log spam.
+        .binary_regex_replace(
+            b'\xe3\x03\x15\x2a\x1f\x59\x00\x94\xbf\x1a\x00\x71\xc2\x01\x00\x54',
+            b'\xe3\x03\x15\x2a\x1f\x20\x03\xd5\xbf\x1a\x00\x71\xc2\x01\x00\x54',
+        ),
     'vendor/lib64/hw/vulkan.mt6785.so': blob_fixup()
         .fix_soname()
         # Relocate DT_RELR from 0x3b8 to 0x40000 after patchelf SONAME update
