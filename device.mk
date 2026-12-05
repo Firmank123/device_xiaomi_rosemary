@@ -111,9 +111,6 @@ PRODUCT_PACKAGES += \
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.2-service
-
-PRODUCT_PACKAGES += \
     android.hardware.memtrack-service.mediatek
 
 # Dynamic Partitions

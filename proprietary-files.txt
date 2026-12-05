@@ -941,21 +941,64 @@ vendor/lib64/libwvhidl.so
 vendor/lib64/mediadrm/libwvdrmengine.so
 
 # Display
-vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
 vendor/etc/dsi_panel_k7_38_0c_0a_fhdp_video_mi.xml
 vendor/etc/dsi_panel_k7_44_06_0b_fhdp_video_mi.xml
 vendor/etc/dsi_panel_k7_44_0e_0b_fhdp_video_mi.xml
-vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
 vendor/etc/screen_light.xml
-vendor/etc/vintf/manifest/manifest_hwcomposer.xml
 vendor/lib/libscltm.so
 vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
-vendor/lib64/hw/hwcomposer.mt6785.so
-vendor/lib64/libgralloc_extra.so
-vendor/lib64/libgralloc_metadata.so
-vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/libscltm.so
+
+# Display (Linux 6.6) - pre-fixed AIDL composer3/allocator V2/mapper 5 HAL set
+# imported verbatim from gale lineage-24.0 (TheMuppets/proprietary_vendor_xiaomi_gale
+# 66b0a9c); hwcomposer.mt6768.so is shipped as hwcomposer.mt6785.so, libmml.so,
+# libpq_sec.so, libpqparamparser.so and libdpframework.so from lib64/mt6768 as
+# libm68.so, libpq_s68.so, libpqparam_hwc68.so and libdpfw_mt6768.so.
+# They are committed directly to the vendor tree and deliberately kept out of the
+# extraction list so extract-files.py cannot replace them with the stock ROM copies.
+# vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
+# vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+# vendor/etc/gralloc/cam.xml
+# vendor/etc/gralloc/dpu.xml
+# vendor/etc/gralloc/dpu_aeu.xml
+# vendor/etc/gralloc/gpu.xml
+# vendor/etc/gralloc/vpu.xml
+# vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
+# vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
+# vendor/etc/vintf/manifest/manifest_allocator.xml
+# vendor/etc/vintf/manifest/mapper.mediatek.xml
+# vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so
+# vendor/lib64/arm.graphics-V5-ndk.so
+# vendor/lib64/arm.mali.platform-V2-ndk.so
+# vendor/lib64/libcomposer_ext.so
+# vendor/lib64/libdpfw_mt6768.so
+# vendor/lib64/libged.so
+# vendor/lib64/libgpu_aux.so
+# vendor/lib64/libgpud.so
+# vendor/lib64/libgralloc_extra.so
+# vendor/lib64/libgralloc_metadata.so
+# vendor/lib64/libgralloctypes_mtk.so
+# vendor/lib64/libm68.so
+# vendor/lib64/libpq_s68.so
+# vendor/lib64/libpqhdrmetaparser.so
+# vendor/lib64/libpqparam_hwc68.so
+# vendor/lib64/libpqsharememory.so
+# vendor/lib64/libpqtuning.so
+# vendor/lib64/libpqxmlparser.so
+# vendor/lib64/libsdrparser.so
+# vendor/lib64/libsilkybrightnesscore.so
+# vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so
+# vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
+# vendor/lib64/vendor.mediatek.hardware.mms-V1-ndk.so
+# vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
+# vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so
+# vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so
+# vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
+# vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so
+# vendor/lib64/hw/hwcomposer.mt6785.so
+# vendor/lib64/hw/mapper.mediatek.so
+# vendor/etc/vintf/manifest/manifest_hwcomposer.xml
 
 # Dolby - from tanzanite OS2.0.207.0.VOGEUXM
 vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service|f456fd256d6adc69dc15cbfe2bba88fd7955f0f1
@@ -1155,12 +1198,8 @@ vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
 vendor/lib64/libOpenCL.so|eeedcf1201582eaaf327214d0d14504b6ec61930
 vendor/lib64/libappgamepq.so
-vendor/lib64/libcomposer_ext.so
 vendor/lib64/libgamehdr.so
-vendor/lib64/libged.so
-vendor/lib64/libgpu_aux.so
 vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
-vendor/lib64/libgpud.so
 vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
 vendor/lib64/libmml.so
@@ -1169,7 +1208,6 @@ vendor/lib64/libpqparamparser.so
 vendor/lib64/mt6785/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/mt6785/libmcv_runtime.mtk.so;SYMLINK=vendor/lib64/libmcv_runtime.mtk.so
 vendor/lib64/mt6785/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
-vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
 
 # HotwordEnrollment
 product/priv-app/HotwordEnrollmentOKGoogleCORTEXM4/HotwordEnrollmentOKGoogleCORTEXM4.apk
@@ -1431,7 +1469,6 @@ vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
 vendor/lib64/libpq_cust_base.so
 vendor/lib64/mt6785/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.1.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.10.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.11.so

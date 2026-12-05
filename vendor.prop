@@ -98,10 +98,10 @@ ro.opengles.version=196610
 ro.hardware.egl=mali
 ro.vendor.mtk.gpu.sw3d=0
 debug.hwui.initialize_gl_always=1
-ro.vendor.composer_version=2.2
+ro.vendor.composer_version=3.3
 ro.vendor.mtk_dre30_support=1
 ro.vendor.mtk_pq_color_mode=1
-ro.vendor.mtk_pq_support=2
+ro.vendor.mtk_pq_support=0
 ro.vendor.pq.mtk_pq_video_whitelist_support=0
 ro.vendor.pq.mtk_mdp_lite_pq_support=0
 ro.vendor.pq.mtk_video_transition=0
@@ -123,8 +123,8 @@ ro.vendor.pq.mtk_disp_tdshp_support=0
 ro.vendor.pq.mtk_disp_color_support=1
 ro.vendor.pq.mtk_disp_ccorr_support=1
 ro.vendor.pq.mtk_disp_gamma_support=1
-ro.vendor.pq.mtk_aal_support=1
-ro.vendor.mtk_aal_support=1
+ro.vendor.pq.mtk_aal_support=0
+ro.vendor.mtk_aal_support=0
 ro.vendor.pq.mtk_dre30_support=1
 ro.vendor.pq.mtk_disp_game_pq_support=1
 ro.vendor.pq.mtk_backlight_smooth_support=1
@@ -280,7 +280,7 @@ ro.vendor.mtk_microtrust_tee_support=1
 ro.mtk_key_manager_support=1
 
 # USB
-vendor.usb.controller=usb0
+vendor.usb.controller=11201000.mtu3
 persist.vendor.otg_control=true
 
 # WiFi
