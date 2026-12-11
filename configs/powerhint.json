@@ -100,7 +100,7 @@
     },
     {
       "Name": "GPUSchedMode",
-      "Path": "/sys/devices/platform/13040000.mali/js_ctx_scheduling_mode",
+      "Path": "/sys/devices/platform/soc/13040000.mali/js_ctx_scheduling_mode",
       "Values": [
         "0",
         "1"
@@ -110,7 +110,7 @@
     },
     {
       "Name": "GPUSchedPeriod",
-      "Path": "/sys/devices/platform/13040000.mali/js_scheduling_period",
+      "Path": "/sys/devices/platform/soc/13040000.mali/js_scheduling_period",
       "Values": [
         "100",
         "75",
@@ -121,7 +121,7 @@
     },
     {
       "Name": "GPUDVFSInterval",
-      "Path": "/sys/devices/platform/13040000.mali/dvfs_period",
+      "Path": "/sys/devices/platform/soc/13040000.mali/dvfs_period",
       "Values": [
         "100",
         "75",
@@ -154,15 +154,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "DRAMOppMin",
-      "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
-      "Values": [
-        "0",
-        "-1"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "GPUMinFreq",
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
@@ -173,14 +164,6 @@
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
-    },
-    {
-      "Name": "DoubleTapToWakeEnable",
-      "Path": "/sys/touchpanel/double_tap",
-      "Values": [
-        "1",
-        "0"
-      ]
     },
     {
       "Name": "PowerHALRenderingState",
@@ -216,12 +199,6 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "DRAMOppMin",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
       "Node": "UclampFGMin",
       "Duration": 0,
       "Value": "15"
@@ -243,12 +220,6 @@
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1500,
       "Value": "9999999"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "DRAMOppMin",
-      "Duration": 1500,
-      "Value": "0"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -280,12 +251,6 @@
       "Value": "20"
     },
     {
-      "PowerHint": "DOUBLE_TAP_TO_WAKE",
-      "Node": "DoubleTapToWakeEnable",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
       "PowerHint": "GAME",
       "Node": "UclampTAMin",
       "Duration": 0,
@@ -314,12 +279,6 @@
       "Node": "CPUBigClusterMinFreq",
       "Duration": 1500,
       "Value": "9999999"
-    },
-    {
-      "PowerHint": "GAME_LOADING",
-      "Node": "DRAMOppMin",
-      "Duration": 1500,
-      "Value": "0"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -422,12 +381,6 @@
       "Node": "CPUBigClusterMinFreq",
       "Duration": 1000,
       "Value": "1860000"
-    },
-    {
-      "PowerHint": "CAMERA_LAUNCH",
-      "Node": "DRAMOppMin",
-      "Duration": 1000,
-      "Value": "0"
     },
     {
       "PowerHint": "LOW_POWER",
