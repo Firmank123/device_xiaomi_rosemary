@@ -8,6 +8,7 @@ type sysfs_fingerprint, fs_type, sysfs_type;
 
 # GPU
 type proc_gpu, fs_type, proc_type;
+type vendor_sysfs_mali_powerhint, fs_type, sysfs_type;
 
 # DRAM
 type vendor_sysfs_dram, fs_type, sysfs_type;
