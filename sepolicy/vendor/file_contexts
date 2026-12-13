@@ -45,3 +45,4 @@
 /vendor/lib(64)?/libmml\.so                 u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libpq_s68\.so              u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libpqparam_hwc68\.so       u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.rosemary u:object_r:hal_graphics_allocator_default_exec:s0

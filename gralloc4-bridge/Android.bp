@@ -1,0 +1,22 @@
+cc_binary {
+    name: "android.hardware.graphics.allocator@4.0-service.rosemary",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.graphics.allocator@4.0-service.rosemary.rc"],
+    vintf_fragments: ["android.hardware.graphics.allocator@4.0-service.rosemary.xml"],
+    vendor: true,
+    srcs: ["service.cpp"],
+    static_libs: [
+        "libaidlcommonsupport",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libhidlbase",
+        "libutils",
+        "libcutils",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.graphics.allocator@4.0",
+        "android.hardware.graphics.mapper@4.0",
+        "android.hardware.graphics.allocator-V2-ndk",
+    ],
+}
