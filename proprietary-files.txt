@@ -1346,8 +1346,6 @@ vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
 vendor/lib64/libmp3dec_mtk.so
 vendor/lib64/libthha.so;DISABLE_CHECKELF
-vendor/lib64/libvcodec_oal.so
-vendor/lib64/libvcodecdrv_header_stub.so
 vendor/lib64/libvideofilter_only.so
 vendor/lib64/libvpu.so
 vendor/lib64/libvpu5.so
@@ -1355,16 +1353,10 @@ vendor/lib64/mt6785/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
 
 # Media (Codec2)
 system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v33.so;FIX_SONAME
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b;SYMLINK=vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
 vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so
-vendor/lib64/libcodec2_mtk_venc.so
 vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_soft_mtk_alacdec.so
@@ -1372,10 +1364,23 @@ vendor/lib64/libcodec2_soft_mtk_apedec.so
 vendor/lib64/libcodec2_soft_mtk_imaadpcmdec.so
 vendor/lib64/libcodec2_soft_mtk_mp3dec.so
 vendor/lib64/libcodec2_soft_mtk_msadpcmdec.so
-vendor/lib64/libcodec2_vpp_qt_plugin.so
-vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
 vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
+
+# Media (Codec2) - from gale OS2.0.209.0.VGPMIXM
+vendor/bin/hw/android.hardware.media.c2-mediatek|bd6fc4f9113d1bcd1a3f346a4af949f50c5bdefc
+vendor/etc/init/android.hardware.media.c2-mediatek.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a
+vendor/etc/vintf/manifest/manifest_media_c2_default.xml|949caf76ef5a13b32f0bc4c5b8aebadb08215ca3
+vendor/lib64/libcodec2_fsr.so|d3d039a0e897b9718bcbd302f85ad630bfbf8d18
+vendor/lib64/libcodec2_mtk_c2store.so|5d56187d65a1ba6399fd47a3c998980c0b87f1e8|d0fdd8c40453a3aed41dae3f62cf13b66db3fbb0
+vendor/lib64/libcodec2_mtk_vdec.so|cfa0c34dd754e5feef2f11f6ebd3a2109e362928|2fc496c509758494c60e30a128e09d23dd39693a
+vendor/lib64/libcodec2_mtk_venc.so|4d3dcb123262642a697b492e3db3f8b573c3dd55|e04a89a6096e9708e9b9938885e41888997b6a29
+vendor/lib64/libcodec2_vpp_fa_plugin.so|0637083f97fd4ff06947c13c103b813e7b416a59
+vendor/lib64/libcodec2_vpp_mi_plugin.so|328dc59de08dd3e2640f41a55351fc0c775f8d35
+vendor/lib64/libcodec2_vpp_qt_plugin.so|70179706fd66a5578162dd7448f0d93d6fa78fe7
+vendor/lib64/libcodec2_vpp_rs_plugin.so|52c6cf54372b3b2f3767de15f73acf24b4c19dfa
+vendor/lib64/libformatter-mtk.so|9e714d751ab682792b638e1538043fec9906aee5
+vendor/lib64/libvcodec_oal.so|2adc4a6880b98b9a7ebd1cc26523ba4506d235bb
 
 # NVRAM
 vendor/bin/fuelgauged
