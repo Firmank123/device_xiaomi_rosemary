@@ -1085,7 +1085,6 @@ vendor/bin/starter
 vendor/bin/stroke
 vendor/etc/init/android.hardware.gnss-service.mediatek.rc
 vendor/etc/init/init.bip.rc
-vendor/etc/init/init.gps_drv.rc
 vendor/etc/init/ipsec_mon.rc
 vendor/etc/init/lbs_hidl_service.rc
 vendor/etc/init/mtk_agpsd_p.rc
@@ -1472,7 +1471,6 @@ vendor/etc/init/gsm0710muxd.rc
 vendor/etc/init/init.cccimdinit.rc
 vendor/etc/init/init.cccirpcd.rc
 vendor/etc/init/init.md_apps.rc
-vendor/etc/init/init.udc_lib.rc
 vendor/etc/init/init.xcap.rc
 vendor/etc/init/mtkrild.rc
 vendor/etc/init/muxreport.rc
@@ -1777,14 +1775,11 @@ vendor/lib64/libudf.so
 # WiFi
 vendor/bin/wmt_launcher
 vendor/bin/wmt_loader
-vendor/etc/init/init.wlan_drv.rc
-vendor/etc/init/init.wmt_drv.rc
 vendor/lib/libapmonitor_vendor.so
 vendor/lib/meta_wifi_data.so
 vendor/lib/vendor.mediatek.hardware.apmonitor@2.0.so
 vendor/lib64/libapmonitor_vendor.so
 vendor/lib64/libconnfem.so
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 vendor/lib64/libwifitest.so
 vendor/lib64/libwpfa.so
 vendor/lib64/meta_wifi_data.so
