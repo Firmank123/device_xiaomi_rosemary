@@ -942,7 +942,7 @@ service mi_thermald /vendor/bin/mi_thermald
 	
 on property:sys.boot_completed=1
     write /sys/kernel/rcu_expedited 0
-    restart android-hardware-media-c2-hal-1-2
+    restart android-hardware-media-c2-hal
 
 # add this link for cust mount
 on init
