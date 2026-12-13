@@ -57,6 +57,10 @@ service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/firmware/ -o 1
     user system
     group system
 
+# Start wlan_assistant once WMT connectivity is ready (drivers are built-in on 6.6)
+on property:vendor.connsys.driver.ready=yes
+    start wlan_assistant
+
 #
 # Connectivity related services (End)
 #
