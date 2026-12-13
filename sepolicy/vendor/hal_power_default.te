@@ -2,3 +2,7 @@ allow hal_power_default vendor_sysfs_mali_powerhint:file rw_file_perms;
 
 # Wait for the MTK display to report idle before releasing interaction boosts.
 allow hal_power_default vendor_sysfs_display_idle:file r_file_perms;
+
+# ADPF thread priority adjustments
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default platform_app:process setsched;
