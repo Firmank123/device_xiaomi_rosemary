@@ -280,7 +280,7 @@ ro.vendor.mtk_microtrust_tee_support=1
 ro.mtk_key_manager_support=1
 
 # USB
-vendor.usb.controller=11201000.mtu3
+vendor.usb.controller=11201000.usb0
 persist.vendor.otg_control=true
 
 # WiFi
