@@ -111,6 +111,7 @@ PRODUCT_PACKAGES += \
 
 # Display
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@4.0-service.rosemary \
     android.hardware.memtrack-service.mediatek
 
 # Dynamic Partitions
