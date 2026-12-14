@@ -5,6 +5,9 @@
 # Batterysecret
 /(vendor|system/vendor)/bin/batterysecret 								u:object_r:batterysecret_exec:s0
 
+# Boot control
+/(vendor|system/vendor)/bin/hw/android\.hardware\.boot-service\.mediatek        u:object_r:hal_bootctl_default_exec:s0
+
 # Camera
 /mnt/vendor/persist/camera(/.*)?                                                                        u:object_r:persist_camera_data_file:s0
 
