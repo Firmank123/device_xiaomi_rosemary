@@ -147,8 +147,11 @@
 # DRM display nodes, DMA-BUF heaps, camera/MDP nodes (Linux 6.6)
 /dev/dri/*                0666   root       graphics
 /dev/dma_heap/*           0666   system     system
+/dev/camera-mem           0666   system     camera
 /dev/mtk_cmdq             0666   system     system
 /dev/mdp_sync             0666   system     system
+/dev/ccu                  0660   system     camera
+/dev/vpu                  0660   system     camera
 /dev/drm_wv               0660   system     media
 
 #touch

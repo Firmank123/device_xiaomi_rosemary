@@ -267,9 +267,7 @@ on post-fs-data
     chown root system /data/vendor/camera_dump
     chmod 0771 /data/vendor/camera_dump
 
-    mkdir /data/vendor/camera
-    chown root system /data/vendor/camera
-    chmod 0771 /data/vendor/camera
+    mkdir /data/vendor/camera 0770 system camera
 
     #Create flicker mount point
     mkdir /data/vendor/flicker
@@ -560,6 +558,7 @@ on post-fs-data
     chown system camera /dev/gz_kree
 
     #Camera
+    chmod 0666 /dev/camera-mem
     chmod 0660 /dev/camera-sysram
     chmod 0660 /dev/camera-isp
     chmod 0660 /dev/camera-dip
@@ -582,6 +581,7 @@ on post-fs-data
     chmod 0660 /dev/SUBAF
     chmod 0660 /dev/vpu
 
+    chown system camera /dev/camera-mem
     chown system camera /dev/camera-sysram
     chown system camera /dev/camera-isp
     chown system camera /dev/camera-dip
