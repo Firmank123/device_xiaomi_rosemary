@@ -45,6 +45,9 @@ ro.sys.usb.mtp.whql.enable=0
 ro.sys.usb.storage.type=mtp
 ro.sys.usb.bicr=no
 ro.sys.usb.charging.only=yes
+# Temporary for 6.6 bringup: force ADB enabled without auth
+persist.sys.shinkai_debug_enabled=1
+persist.sys.usb.config=adb
 
 # WiFi
 wifi.interface=wlan0
