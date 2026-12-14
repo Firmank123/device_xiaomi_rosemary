@@ -75,6 +75,17 @@
 /dev/mobicore-user        0666   system     system
 /dev/t-base-tui           0666   system     system
 
+# MicroTrust Beanpod TEEI & RPMB
+/dev/teei_client          0660   system     system
+/dev/teei_config          0660   system     system
+/dev/isee_tee0            0666   system     drmrpc
+/dev/tz_vfs               0660   system     system
+/dev/teei_fp              0660   system     system
+/dev/ut_keymaster         0660   system     drmrpc
+/dev/rpmb0                0660   system     system
+/dev/emmcrpmb0            0660   system     system
+/dev/utr_tui              0660   system     system
+
 #elliptic sensor
 /dev/elliptic0            0644   system     system
 /dev/elliptic1            0644   system     system
