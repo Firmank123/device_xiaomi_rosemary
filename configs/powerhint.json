@@ -147,6 +147,7 @@
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
         "0",
+        "15",
         "30",
         "100"
       ],
@@ -254,7 +255,7 @@
       "PowerHint": "GAME",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "30"
+      "Value": "15"
     },
     {
       "PowerHint": "GAME",
