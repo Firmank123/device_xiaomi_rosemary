@@ -27,10 +27,10 @@ on init
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
 
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 5000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 2000
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
     # update cpus for cpuset cgroup

@@ -159,6 +159,7 @@
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
         "42",
+        "36",
         "20",
         "10",
         "0"
@@ -190,25 +191,19 @@
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
-      "Value": "1275000"
+      "Value": "975000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1169000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "UclampFGMin",
-      "Duration": 0,
-      "Value": "15"
+      "Value": "919000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "30"
+      "Value": "15"
     },
     {
       "PowerHint": "LAUNCH",
@@ -225,6 +220,11 @@
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Type": "EndHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Type": "MaskHint",
       "Value": "INTERACTION"
     },
     {
@@ -249,7 +249,17 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "20"
+      "Value": "36"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "EndHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "MaskHint",
+      "Value": "INTERACTION"
     },
     {
       "PowerHint": "GAME",
