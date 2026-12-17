@@ -959,6 +959,7 @@ vendor/lib64/libscltm.so
 # extraction list so extract-files.py cannot replace them with the stock ROM copies.
 # vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
 # vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+# vendor/bin/hw/vendor.mediatek.hardware.mms-service
 # vendor/etc/gralloc/cam.xml
 # vendor/etc/gralloc/dpu.xml
 # vendor/etc/gralloc/dpu_aeu.xml
@@ -966,7 +967,9 @@ vendor/lib64/libscltm.so
 # vendor/etc/gralloc/vpu.xml
 # vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
 # vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
+# vendor/etc/init/vendor.mediatek.hardware.mms-service.rc
 # vendor/etc/vintf/manifest/manifest_allocator.xml
+# vendor/etc/vintf/manifest/manifest_mms.xml
 # vendor/etc/vintf/manifest/mapper.mediatek.xml
 # vendor/lib64/android.hardware.graphics.composer3-V3-ndk.so
 # vendor/lib64/arm.graphics-V5-ndk.so
