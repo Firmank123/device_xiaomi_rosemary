@@ -1,0 +1,6 @@
+# DMA-BUF heap, CMDQ, MDP sync, and /dev/camera-mem access for AIDL MMS HAL on Linux 6.6
+allow mtk_hal_mms dmabuf_system_heap_device:dir r_dir_perms;
+allow mtk_hal_mms dmabuf_system_heap_device:chr_file rw_file_perms;
+allow mtk_hal_mms mtk_cmdq_device:chr_file rw_file_perms;
+allow mtk_hal_mms mtk_mdp_sync_device:chr_file rw_file_perms;
+allow mtk_hal_mms camera_isp_device:chr_file rw_file_perms;

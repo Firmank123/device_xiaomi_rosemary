@@ -953,6 +953,7 @@ vendor/lib64/libscltm.so
 # Display - from gale OS2.0.209.0.VGPMIXM
 vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek|5e1bb8460d991cd145afaf17b3c7409fb1264883
 vendor/bin/hw/android.hardware.graphics.composer@3.3-service|fad3a41e797296c414df2db68cf85149002d10fe
+vendor/bin/hw/vendor.mediatek.hardware.mms-service|81c5d771202d00bd65d78a719c4f17b4b1b3317c
 vendor/etc/gralloc/cam.xml|38d3140fb1c1faecaffb30bcd2e2c28177bf8ab9
 vendor/etc/gralloc/dpu.xml|96bc2fa0aff5b838f5ff0780de03dffaf2d2187d
 vendor/etc/gralloc/dpu_aeu.xml|e8d574f08b52281c3186591771d423fbdec0e0d6
@@ -960,8 +961,10 @@ vendor/etc/gralloc/gpu.xml|d1e050fed4b1a3b86c9743d855e1d04af251b8ff
 vendor/etc/gralloc/vpu.xml|85f81eee3f887a98d404e805d31f9dae7e8affdc
 vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc|83ae5202259c2096f03cf4dca4c09097261efbfa
 vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc|230e23f9bdc1a5b041cf162e47b28f0742895397
+vendor/etc/init/vendor.mediatek.hardware.mms-service.rc|828701a52fb64c19137b415794b6a67f904d5ef9
 vendor/etc/vintf/manifest/manifest_allocator.xml|9b76dea3c77d18a3d86a61a98576b3fb420ea096
 vendor/etc/vintf/manifest/manifest_hwcomposer.xml|2da7722e377fb8f12543dd37dedd3c895505d63b
+vendor/etc/vintf/manifest/manifest_mms.xml|a99aadc570b59d8ab9b198fd776eda2008e2c64d
 vendor/etc/vintf/manifest/mapper.mediatek.xml|4fdb0e542c7b1aac44d73425b4265f6501f58da4
 vendor/lib64/arm.graphics-V5-ndk.so|bfd15c1425144277a9473dce0b1f65cebac2dbfd
 vendor/lib64/arm.mali.platform-V2-ndk.so|0b676db8542e1730b0aaa6c255a4364b3f657aa5
