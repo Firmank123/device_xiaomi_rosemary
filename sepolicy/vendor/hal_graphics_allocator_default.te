@@ -1,4 +1,5 @@
 # DMA-BUF heap access for the AIDL allocator on Linux 6.6
+allow hal_graphics_allocator_default dmabuf_system_heap_device:dir r_dir_perms;
 allow hal_graphics_allocator_default dmabuf_system_heap_device:chr_file rw_file_perms;
 
 # Allow the HIDL allocator@4.0 bridge to call the AIDL allocator-V2 service

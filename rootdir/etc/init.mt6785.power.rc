@@ -31,7 +31,7 @@ on init
     write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 2000
     write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 2000
     write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 2000
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 320
 
     # update cpus for cpuset cgroup
     write /dev/cpuset/foreground/cpus 0-5

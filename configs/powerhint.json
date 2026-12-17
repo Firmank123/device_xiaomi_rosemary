@@ -149,6 +149,7 @@
         "0",
         "15",
         "30",
+        "60",
         "100"
       ],
       "DefaultIndex": 0,
@@ -178,26 +179,32 @@
     {
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1250,
-      "Value": "1866000"
+      "Duration": 500,
+      "Value": "1275000"
     },
     {
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1250,
-      "Value": "1860000"
+      "Duration": 500,
+      "Value": "1308000"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "UclampTAMin",
+      "Duration": 500,
+      "Value": "30"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
-      "Value": "975000"
+      "Value": "774000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "919000"
+      "Value": "835000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -208,14 +215,20 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Duration": 800,
+      "Value": "1419000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Duration": 800,
+      "Value": "1375000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UclampTAMin",
+      "Duration": 800,
+      "Value": "60"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -384,14 +397,20 @@
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1866000"
+      "Duration": 800,
+      "Value": "1500000"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1860000"
+      "Duration": 800,
+      "Value": "1530000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "UclampTAMin",
+      "Duration": 800,
+      "Value": "60"
     },
     {
       "PowerHint": "LOW_POWER",

@@ -272,7 +272,7 @@ debug.sf.enable_transaction_tracing=false
 debug.sf.enable_gl_backpressure=1
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.enable_hwc_vds=0
-vendor.debug.hwc.compose_level=1
+vendor.debug.hwc.compose_level=0
 debug.sf.treat_170m_as_sRGB=1
 
 # TEE

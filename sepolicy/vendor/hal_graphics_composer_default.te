@@ -1,4 +1,8 @@
-# DRM display and DMA-BUF heap access for the AIDL composer on Linux 6.6
-allow hal_graphics_composer_default graphics_device:dir search;
-allow hal_graphics_composer_default graphics_device:chr_file rw_file_perms;
+# DRM display, DMA-BUF heap, CMDQ, MDP sync, and camera-mem access for AIDL composer on Linux 6.6
+allow hal_graphics_composer_default graphics_device:dir r_dir_perms;
+allow hal_graphics_composer_default graphics_device:chr_file { rw_file_perms map };
+allow hal_graphics_composer_default dmabuf_system_heap_device:dir r_dir_perms;
 allow hal_graphics_composer_default dmabuf_system_heap_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default mtk_cmdq_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default mtk_mdp_sync_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default camera_isp_device:chr_file rw_file_perms;
