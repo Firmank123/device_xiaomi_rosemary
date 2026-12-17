@@ -38,7 +38,7 @@
     {
       "Name": "mtktsAP",
       "Type": "SKIN",
-      "HotThreshold": [39, 42, 45, 50, 70, 80, 90],
+      "HotThreshold": [43, 46, 50, 55, 70, 80, 90],
       "HotHysteresis": [0, 2, 2, 2, 2, 2, 2],
       "SendCallback": true,
       "PollingDelay": 5000,
