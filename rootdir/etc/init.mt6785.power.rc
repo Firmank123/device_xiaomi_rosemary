@@ -27,10 +27,10 @@ on init
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
 
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 10000
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 320
 
     # update cpus for cpuset cgroup
@@ -85,8 +85,10 @@ on enable-low-power
     write /proc/sys/kernel/sched_migration_cost_ns 200000
 
     # Configure DVFS
-    write /sys/kernel/ged/hal/dvfs_margin_value 10
-    write /sys/kernel/ged/hal/loading_base_dvfs_step 4
+    write /sys/kernel/ged/hal/dvfs_margin_value 25
+    write /sys/kernel/ged/hal/loading_base_dvfs_step 6
+    write /sys/devices/platform/soc/13040000.mali/dvfs_period 25
+    write /sys/devices/platform/soc/13040000.mali/js_scheduling_period 50
 
     # Configure clamps for standard task groups.
     # system-background

@@ -112,9 +112,9 @@
       "Name": "GPUSchedPeriod",
       "Path": "/sys/devices/platform/soc/13040000.mali/js_scheduling_period",
       "Values": [
-        "100",
+        "50",
         "75",
-        "50"
+        "100"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -123,9 +123,10 @@
       "Name": "GPUDVFSInterval",
       "Path": "/sys/devices/platform/soc/13040000.mali/dvfs_period",
       "Values": [
-        "100",
-        "75",
-        "50"
+        "25",
+        "20",
+        "50",
+        "100"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -148,6 +149,7 @@
       "Values": [
         "0",
         "15",
+        "25",
         "30",
         "60",
         "100"
@@ -210,7 +212,7 @@
       "PowerHint": "INTERACTION",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "15"
+      "Value": "25"
     },
     {
       "PowerHint": "LAUNCH",
@@ -256,7 +258,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "50"
+      "Value": "20"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -278,7 +280,7 @@
       "PowerHint": "GAME",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "15"
+      "Value": "30"
     },
     {
       "PowerHint": "GAME",
@@ -290,7 +292,7 @@
       "PowerHint": "GAME",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "50"
+      "Value": "20"
     },
     {
       "PowerHint": "GAME_LOADING",
