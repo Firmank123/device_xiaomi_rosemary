@@ -15,6 +15,9 @@
 /data/vendor/dolby(/.*)?                                                  u:object_r:vendor_dolby_file:s0
 /(vendor|system/vendor)/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service  u:object_r:hal_dms_default_exec:s0
 
+# Display PQ
+/data/vendor/disp_pq(/.*)?                                                u:object_r:vendor_disp_pq_data_file:s0
+
 # Fingerprint
 /mnt/vendor/persist/goodix(/.*)? 									u:object_r:vendor_fingerprint_data_file:s0
 /mnt/vendor/persist/fpc(/.*)?    									u:object_r:vendor_fingerprint_data_file:s0

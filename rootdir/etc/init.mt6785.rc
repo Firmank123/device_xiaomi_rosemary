@@ -280,6 +280,9 @@ on post-fs-data
     mkdir /data/vendor/audiohal 0771 system audio
     mkdir /data/vendor/audiohal/audio_param 0771 system audio
 
+    # Create AIDL PQ data directory
+    mkdir /data/vendor/disp_pq 0770 system system
+
     # Set SELinux security contexts on upgrade or policy update.
     restorecon_recursive /mnt/vendor/nvdata
 
