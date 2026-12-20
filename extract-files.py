@@ -258,6 +258,7 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
     'vendor/bin/hw/vendor.mediatek.hardware.mms-service': blob_fixup()
+        .remove_needed('libion.so')
         .binary_regex_replace(
             b'\xe0\x03\x14\xaa\x21\x00\x80\x52\x74\x3e\x00\xf9',
             b'\xe0\x03\x14\xaa\x41\x00\x80\x52\x74\x3e\x00\xf9',
@@ -282,6 +283,23 @@ blob_fixups: blob_fixups_user_type = {
             b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x41\x00\x80\x52\xb4\x02\x00\xf9',
         )
         .call(blob_fixup_gpu_aux_refbase),
+    'vendor/lib64/libgralloc_extra.so': blob_fixup()
+        # ge_perform_ion_debug(): stub direct ION ioctl (0xc0104906, ENOTTY on 6.6)
+        .binary_regex_replace(
+            b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\x58\x0d\x00\x94\xf4\x03\x00\x2a',
+            b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\xe0\x03\x1f\x2a\xf4\x03\x00\x2a',
+        ),
+    'vendor/lib64/libvcodecdrv_v3a.so': blob_fixup()
+        # eVEncDrvQueryCapability(): raise max encode size 2560x1440 -> 3840x2176
+        .binary_regex_replace(
+            b'\x88\x00\x00\x34\x15\xb4\x80\x52\x16\x40\x81\x52\x6f\x00\x00\x14',
+            b'\x88\x00\x00\x34\x15\x10\x81\x52\x16\xe0\x81\x52\x6f\x00\x00\x14',
+        )
+        # AVC encode max level table (loaded at 0x5af78): LEVEL_5_0 (14) -> LEVEL_5_1 (15)
+        .binary_regex_replace(
+            b'\x56\x50\x39\x30\x00\x00\x00\x00\x0e\x00\x00\x00\x0f\x00\x00\x00',
+            b'\x56\x50\x39\x30\x00\x00\x00\x00\x0f\x00\x00\x00\x0f\x00\x00\x00',
+        ),
     'vendor/lib64/mt6785/libdpframework.so': blob_fixup()
         .remove_needed('libion.so')
         .call(blob_fixup_dpframework_pq_stubs),
