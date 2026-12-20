@@ -128,7 +128,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so'),
     'vendor/lib64/libcodec2_vndk-v31.so': blob_fixup()
         .replace_needed('libui.so', 'libui-v32.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
+        .replace_needed('libion.so', 'libion_mtk.so'),
     'vendor/lib64/libsfplugin_ccodec_utils-v31.so': blob_fixup()
         .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so'),
     'vendor/bin/hw/mtkfusionrild' : blob_fixup()
@@ -152,8 +153,11 @@ blob_fixups: blob_fixups_user_type = {
          .add_needed('liblog.so'),
      'vendor/lib64/libmnl_mtk.so' : blob_fixup()
          .add_needed('libcutils.so'),
-    ('vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so', 'vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron') : blob_fixup()
+    ('vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so'): blob_fixup()
          .add_needed('libbase_shim.so'),
+    'vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron': blob_fixup()
+         .add_needed('libbase_shim.so')
+         .remove_needed('libion.so'),
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
         .replace_needed('libvendor.goodix.hardware.biometrics.fingerprint@2.1.so', 'vendor.goodix.hardware.biometrics.fingerprint@2.1.so'),
     ('vendor/lib64/libMiVideoFilter.so'): blob_fixup()
@@ -169,10 +173,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    (
-        'vendor/lib64/libcam.hal3a.v3.so',
-        'vendor/lib64/libmtkcam_3rdparty.customer.so',
-    ): blob_fixup()
+    'vendor/lib64/libcam.hal3a.v3.so': blob_fixup()
+        .call(blob_fixup_graphic_buffer_size)
+        .remove_needed('libion.so'),
+    'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
     'vendor/lib64/hw/mapper.mediatek.so': blob_fixup()
         # NOP __android_log_print in GrallocMapperV5::getMetadata() to silence
@@ -188,6 +192,57 @@ blob_fixups: blob_fixups_user_type = {
             b'\x24\x00\x00\x00\x00\x00\x00\x00\xb8\x03\x00\x00\x00\x00\x00\x00',
             b'\x24\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00',
         ),
+    (
+        'vendor/lib/libJpgEncPipe.so',
+        'vendor/lib/libvcodec_utility.so',
+        'vendor/lib/libvpu.so',
+        'vendor/lib/libvpud_vcodec.so',
+        'vendor/lib64/APUWareUtilsServer.so',
+        'vendor/lib64/APUWareXrpServer.so',
+        'vendor/lib64/AVCSecureVdecCA.so',
+        'vendor/lib64/VP9SecureVdecCA.so',
+        'vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so',
+        'vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so',
+        'vendor/lib64/hw/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so',
+        'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so',
+        'vendor/lib64/lib3a.af.so',
+        'vendor/lib64/lib3a.ccudrv.so',
+        'vendor/lib64/lib3a.ccuif.so',
+        'vendor/lib64/libJpgEncPipe.so',
+        'vendor/lib64/libcamalgo.platform2.so',
+        'vendor/lib64/libcamalgo.vpunr.so',
+        'vendor/lib64/libcamdrv_imem.so',
+        'vendor/lib64/libcamdrv_isp.so',
+        'vendor/lib64/libdip_imem.so',
+        'vendor/lib64/libformatter_mtk.so',
+        'vendor/lib64/libheichal.so',
+        'vendor/lib64/libmmagent.so',
+        'vendor/lib64/libmtkcam.featurepipe.depthmap.so',
+        'vendor/lib64/libmtkcam.featurepipe.vsdof_util.so',
+        'vendor/lib64/libmtkcam_hwnode.so',
+        'vendor/lib64/libmtkcam_imgbuf.so',
+        'vendor/lib64/libneuron_adapter.so',
+        'vendor/lib64/libneuron_platform.so',
+        'vendor/lib64/libtlcWidevineModularDrm.so',
+        'vendor/lib64/liburee_meta_drmkeyinstall.so',
+        'vendor/lib64/libvpu.so',
+        'vendor/lib64/mt6785/libneuron_runtime.so',
+    ): blob_fixup()
+        .remove_needed('libion.so'),
+    (
+        'vendor/lib/libapusys_edma.so',
+        'vendor/lib/libvcodecdrv.so',
+        'vendor/lib64/egl/libGLES_mali.so',
+        'vendor/lib64/libanc_dc_plugin_xiaomi_v2.so',
+        'vendor/lib64/libapusys_edma.so',
+        'vendor/lib64/libdpfw_mt6768.so',
+        'vendor/lib64/libgralloc_metadata.so',
+        'vendor/lib64/libgralloctypes_mtk.so',
+        'vendor/lib64/libmiStereoFactoryRemapLib.so',
+        'vendor/lib64/libmialgoengine.so',
+        'vendor/lib64/libmtkcam.featurepipe.streaming.so',
+    ): blob_fixup()
+        .replace_needed('libion.so', 'libion_mtk.so'),
     'vendor/lib64/libdlbdsservice.so': blob_fixup()
         .replace_needed("libstagefright_foundation.so", "libstagefright_foundation-v33.so"),
 }  # fmt: skip

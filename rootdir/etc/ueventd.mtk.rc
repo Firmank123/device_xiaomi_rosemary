@@ -149,6 +149,7 @@
 /dev/dma_heap/*           0666   system     system
 /dev/mtk_cmdq             0666   system     system
 /dev/mdp_sync             0666   system     system
+/dev/drm_wv               0660   system     media
 
 #touch
 /dev/touch                0660   root       system

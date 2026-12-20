@@ -964,13 +964,13 @@ vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so|7664dacec5832
 vendor/lib64/hw/hwcomposer.mt6785.so|449e7d1d1b3aaf31a958420ea85152769defebd1
 vendor/lib64/hw/mapper.mediatek.so|b179b1dce5cf106140d6fb5b62305e2c2b7fd7c6|0a6b3d60ee6be40fa0d96005e444ffdee90c4756
 vendor/lib64/libcomposer_ext.so|f263b48b10c0009e63208cdb2c4130a7f06471bb
-vendor/lib64/libdpfw_mt6768.so|86c924485f3b085bdb2b49224e431993ce9426e7
+vendor/lib64/libdpfw_mt6768.so|86c924485f3b085bdb2b49224e431993ce9426e7|7ae3884616e1e56acc8bf07cd976b9bd60d28176
 vendor/lib64/libged.so|d236c655ebc4f062b1fef7b3d64fcaf1db756cb4
 vendor/lib64/libgpu_aux.so|f47b2505b9bb2509b82dfbad7a759f314ab4b3d1
 vendor/lib64/libgpud.so|24625953c9dc5e68486dea457ad8a27d811a5aed
 vendor/lib64/libgralloc_extra.so|ac9b26ccc4f24eba83488fc5730b8766121a69f7
-vendor/lib64/libgralloc_metadata.so|ce484205b26c7d8746493090e9c28656ea6a2322
-vendor/lib64/libgralloctypes_mtk.so|e0bc67b5802e05b3b5e31f9782023568196c77a8
+vendor/lib64/libgralloc_metadata.so|ce484205b26c7d8746493090e9c28656ea6a2322|e63937943ca5f0798e38a009da37be1f25b2585f
+vendor/lib64/libgralloctypes_mtk.so|e0bc67b5802e05b3b5e31f9782023568196c77a8|f549a7b67603244a366aca45e7df105b44c07bfb
 vendor/lib64/libm68.so|c1ac2f1d2ff3d2eec2be0d442c333417a94f824b
 vendor/lib64/libpq_s68.so|61a3fe96f9262485d11a900fd24aa1edd7a41510
 vendor/lib64/libpqhdrmetaparser.so|50bf725343400a34e9b6727cd74618d8d6622213
@@ -1183,7 +1183,6 @@ vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
 vendor/lib64/libappgamepq.so
 vendor/lib64/libgamehdr.so
-vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
 vendor/lib64/libpqparamparser.so
 vendor/lib64/mt6785/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
@@ -1191,7 +1190,7 @@ vendor/lib64/mt6785/libmcv_runtime.mtk.so;SYMLINK=vendor/lib64/libmcv_runtime.mt
 vendor/lib64/mt6785/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
 
 # Graphics - from gale OS2.0.208.0.VGPMIXM
-vendor/lib64/egl/libGLES_mali.so|5ef1e6d076038e09aba97b2c4d039b436a94b699
+vendor/lib64/egl/libGLES_mali.so|5ef1e6d076038e09aba97b2c4d039b436a94b699|55612bb3a9372681d7c00c433a9fca1999f2925a
 vendor/lib64/hw/vulkan.mt6785.so|d7fcc20b828a7a8901e046fd4c8ad1eb26799c7d|50361486ba8610a17b37a5ae36933bef40d7d982
 vendor/lib64/libOpenCL.so|eeedcf1201582eaaf327214d0d14504b6ec61930
 vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
@@ -1314,7 +1313,6 @@ vendor/lib/libh264dec_se.ca7.so;DISABLE_CHECKELF
 vendor/lib/libh264enc_sa.ca7.so;DISABLE_CHECKELF
 vendor/lib/libhdrvideo.so
 vendor/lib/libhevce_sb.ca7.android.so;DISABLE_CHECKELF
-vendor/lib/libion_mtk.so
 vendor/lib/libion_ulit.so
 vendor/lib/libjpeg-alpha-oal_vendor.so
 vendor/lib/libjpeg-alpha_vendor.so

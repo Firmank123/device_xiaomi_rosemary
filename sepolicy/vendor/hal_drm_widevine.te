@@ -1,0 +1,2 @@
+# DMA-BUF secure heap access for Widevine L1 SVP
+allow hal_drm_widevine dmabuf_system_secure_heap_device:chr_file r_file_perms;
