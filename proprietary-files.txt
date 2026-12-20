@@ -1211,13 +1211,12 @@ vendor/lib64/libappgamepq.so
 vendor/lib64/libgamehdr.so
 vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
 # ION shim (Linux 6.6) - vendor/lib{,64}/libion_mtk.so (DMA-BUF heap /
-# /dev/camera-mem compatibility shim) and vendor/lib{,64}/libion.so (forwarding
-# wrapper from ksu_rosemary_66_overlay to ion_shim_* in libion_mtk.so) are
-# committed directly in vendor/xiaomi/rosemary so AOSP's stub vendor libion.so
-# cannot shadow libion_mtk.so's ion_import/ion_open symbols in BFS load order.
-# Keep both out of extraction so extract-files.py does not restore stock /dev/ion.
-# vendor/lib/libion.so
-# vendor/lib64/libion.so
+# /dev/camera-mem compatibility shim) exports all ion_* and ion_shim_* symbols
+# directly. Vendor callers in vendor/xiaomi/rosemary have libion.so DT_NEEDED
+# removed or replaced with libion_mtk.so so AOSP's stub vendor libion.so cannot
+# shadow libion_mtk.so in BFS load order, without colliding with
+# system/memory/libion's vendor variant in Soong.
+# Keep out of extraction so extract-files.py does not restore stock /dev/ion.
 # vendor/lib/libion_mtk.so
 # vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so

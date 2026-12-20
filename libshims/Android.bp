@@ -14,3 +14,16 @@ cc_library_shared {
     compile_multilib: "64",
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libion_mtk",
+    srcs: ["libion_mtk.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    compile_multilib: "both",
+    vendor: true,
+}

@@ -155,7 +155,10 @@ PRODUCT_COPY_FILES += \
 # ION
 # Linux 6.6 uses DMA-BUF heaps instead of /dev/ion; keep legacy_impl disabled so
 # libdmabufheap builds upstream BufferAllocator.cpp. Legacy vendor ION callers
-# are shimmed by vendor/xiaomi/rosemary's libion_mtk.so and libion.so.
+# are linked directly against device/xiaomi/rosemary/libshims's DMA-BUF
+# libion_mtk.so shim (removing/replacing libion.so DT_NEEDED so AOSP's stub
+# vendor libion.so is not loaded or shadowed, and avoiding Soong partition
+# conflicts with system/memory/libion).
 
 # IR
 PRODUCT_PACKAGES += \
