@@ -87,8 +87,8 @@
 /dev/utr_tui              0660   system     system
 
 #elliptic sensor
-/dev/elliptic0            0644   system     system
-/dev/elliptic1            0644   system     system
+/dev/elliptic0            0660   system     system
+/dev/elliptic1            0660   system     system
 
 # Raw HID devices
 /dev/hidraw*              0660   system     system
@@ -155,9 +155,15 @@
 # Change ION driver permission
 /dev/ion                  0666   system     graphics
 
-# DRM display nodes and DMA-BUF heaps (Linux 6.6)
+# DRM display nodes, DMA-BUF heaps, camera/MDP nodes (Linux 6.6)
 /dev/dri/*                0666   root       graphics
 /dev/dma_heap/*           0666   system     system
+/dev/camera-mem           0666   system     camera
+/dev/mtk_cmdq             0666   system     system
+/dev/mdp_sync             0666   system     system
+/dev/ccu                  0660   system     camera
+/dev/vpu                  0660   system     camera
+/dev/drm_wv               0660   system     media
 
 #touch
 /dev/touch                0660   root       system

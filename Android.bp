@@ -8,5 +8,6 @@ soong_namespace {
     imports: [
         "hardware/google/pixel",
         "hardware/xiaomi",
+        "vendor/xiaomi/rosemary",
     ],
 }

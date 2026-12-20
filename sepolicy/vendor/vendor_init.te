@@ -9,3 +9,6 @@ allow vendor_init nfc_data_vendor_file:dir { r_dir_perms create_dir_perms };
 
 rw_dir_file(vendor_init, sysfs_leds)
 rw_dir_file(vendor_init, sysfs_ged)
+
+set_prop(vendor_init, vendor_mtk_emcamera_prop)
+set_prop(vendor_init, vendor_mtk_hwc_debug_log_prop)

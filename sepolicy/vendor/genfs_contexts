@@ -35,6 +35,7 @@ genfscon sysfs /devices/platform/rt-pd-manager/typec/port0                      
 genfscon sysfs /devices/platform/charger/enable_charger                                                                          u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/1000d000.pwrap/1000d000.pwrap:mt6359p/mt6359p-gauge/power_supply                            u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11016000.i2c/i2c-11/11-0034/mt6360-chg.2.auto/power_supply                                   u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc/1101a000.i2c/i2c-7/7-0051/power_supply                                                       u:object_r:sysfs_batteryinfo:s0
 
 # Leds
 genfscon sysfs /devices/platform/11016000.i2c5/i2c-5/5-0034/mt6360_pmu_rgbled.4.auto/leds 					u:object_r:sysfs_leds:s0
@@ -70,6 +71,14 @@ genfscon sysfs /devices/platform/usb0/wakeup 											u:object_r:sysfs_wakeup:
 genfscon sysfs /devices/platform/soc/1000d000.pwrap/1000d000.pwrap:mt6359p/mt6359p-gauge/power_supply/mtk-gauge/wakeup            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1000d000.pwrap/1000d000.pwrap:mt6359p/mt6359p-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup         u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11016000.i2c/i2c-11/11-0034/mt6360-chg.2.auto/wakeup                                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11016000.i2c/i2c-11/11-0034/mt6360-chg.2.auto/power_supply/mtk-master-charger/wakeup        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11016000.i2c/i2c-11/11-0034/mt6360-chg.2.auto/power_supply/mtk_charger_type/wakeup          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11016000.i2c/i2c-11/11-0034/mt6360-chg.2.auto/power_supply/primary_chg/wakeup               u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1101a000.i2c/i2c-7/7-0051/power_supply/ln8000/wakeup                                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1101a000.i2c/i2c-7/7-0051/wakeup                                                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/10228000.mdp/wakeup                                                                          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/15028000.dpe/wakeup                                                                          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1a000000.camsysisp/wakeup                                                                    u:object_r:sysfs_wakeup:s0
 
 # Display idle notification
 genfscon sysfs /devices/platform/mtkfb/graphics/fb0/idle_state u:object_r:vendor_sysfs_display_idle:s0

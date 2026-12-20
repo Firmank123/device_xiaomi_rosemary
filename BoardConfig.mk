@@ -97,7 +97,6 @@ TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6785-6.6
 TARGET_KERNEL_CONFIG := rosemary_66_defconfig
-TARGET_KERNEL_CLANG_VERSION := r614150
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     KCONFIG_EXT_PREFIX=kernel_device_modules-6.6/ \
     DEVICE_MODULES_REL_DIR=kernel_device_modules-6.6
@@ -157,6 +156,7 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += tools/selogger/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 

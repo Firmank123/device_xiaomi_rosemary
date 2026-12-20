@@ -1,0 +1,3 @@
+# Allow e2fsck on /dev/block/by-name/rescue
+allow fsck rescue_block_device:blk_file rw_file_perms;
+allowxperm fsck rescue_block_device:blk_file ioctl { 0x127c };

@@ -1,1 +1,2 @@
 type spidev_device, dev_type;
+type rescue_block_device, dev_type;

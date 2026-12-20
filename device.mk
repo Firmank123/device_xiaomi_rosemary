@@ -153,7 +153,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
 
 # ION
-$(call soong_config_set_bool,libion,legacy_impl,true)
+# Linux 6.6 uses DMA-BUF heaps instead of /dev/ion; keep legacy_impl disabled so
+# libdmabufheap builds upstream BufferAllocator.cpp. Legacy vendor ION callers
+# are shimmed by vendor/xiaomi/rosemary's libion_mtk.so and libion.so.
 
 # IR
 PRODUCT_PACKAGES += \
@@ -225,6 +227,7 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
 PRODUCT_PACKAGES += \
     FrameworksResOverlayRosemary \
     Launcher3DeviceOverlay \
+    MiuiCameraOverlayRosemary \
     NexusLauncherDeviceOverlay \
     SystemUIOverlayRosemary
 
@@ -316,6 +319,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.recovery.mt6785.rc \
     init.recovery.mt6785.sh
+
+# SELinux denial logger (userdebug/eng bring-up)
+PRODUCT_PACKAGES_DEBUG += \
+    selogger
 
 # Sensors
 PRODUCT_PACKAGES += \

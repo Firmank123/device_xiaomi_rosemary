@@ -1,0 +1,6 @@
+# /data/vendor/disp_pq, DMA-BUF heap, and /dev/camera-mem access for AIDL PQ service on Linux 6.6
+allow mtk_hal_pq vendor_disp_pq_data_file:dir create_dir_perms;
+allow mtk_hal_pq vendor_disp_pq_data_file:file create_file_perms;
+allow mtk_hal_pq dmabuf_system_heap_device:dir r_dir_perms;
+allow mtk_hal_pq dmabuf_system_heap_device:chr_file rw_file_perms;
+allow mtk_hal_pq camera_isp_device:chr_file rw_file_perms;

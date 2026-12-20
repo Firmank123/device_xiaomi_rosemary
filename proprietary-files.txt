@@ -1,10 +1,12 @@
 # Unpinned blobs from rosemary-user 12 SP1A.210812.016 V14.0.17.0.TFFMIXM release-keys
 
 # AAL
-vendor/lib64/libaal_cust.so
-vendor/lib64/libaal_key.so
-vendor/lib64/libaal_mtk.so
-vendor/lib64/libaalservice.so
+# Replaced for Linux 6.6 by gale AIDL PQ/AAL stack committed directly in
+# vendor/xiaomi/rosemary (libaalservice.so, libaal_sec.so); keep out of extraction.
+# vendor/lib64/libaal_cust.so
+# vendor/lib64/libaal_key.so
+# vendor/lib64/libaal_mtk.so
+# vendor/lib64/libaalservice.so
 
 # APU
 vendor/lib/libapu_mdw.so
@@ -824,7 +826,8 @@ vendor/lib64/libmtkcam_fdvt.so
 vendor/lib64/libmtkcam_featurepolicy.so
 vendor/lib64/libmtkcam_featureutils.so
 vendor/lib64/libmtkcam_fwkutils.so
-vendor/lib64/libmtkcam_grallocutils.so
+# Replaced for Linux 6.6 by AIDL V2 / AIMapper V5 build in vendor/xiaomi/rosemary.
+# vendor/lib64/libmtkcam_grallocutils.so
 vendor/lib64/libmtkcam_hwnode.so
 vendor/lib64/libmtkcam_hwutils.so
 vendor/lib64/libmtkcam_imgbuf.so
@@ -934,7 +937,7 @@ vendor/bin/hw/android.hardware.drm@1.4-service.widevine
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
 vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml
 vendor/lib64/libgz_gp_client.so
-vendor/lib64/libgz_uree.so
+# vendor/lib64/libgz_uree.so (replaced by gale Linux 6.6 build; see # PQ)
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libtlcWidevineModularDrm.so
 vendor/lib64/libwvhidl.so
@@ -955,6 +958,11 @@ vendor/lib64/libscltm.so
 # 66b0a9c); hwcomposer.mt6768.so is shipped as hwcomposer.mt6785.so, libmml.so,
 # libpq_sec.so, libpqparamparser.so and libdpframework.so from lib64/mt6768 as
 # libm68.so, libpq_s68.so, libpqparam_hwc68.so and libdpfw_mt6768.so.
+# Linux 6.6 runtime patches (also recorded in extract-files.py blob_fixups):
+# DP_BLIT_USER remapping (1->2 in mms-service/libgpu_aux, 5->6 in hwcomposer),
+# removing unused libpq_s68.so DT_NEEDED from hwcomposer.mt6785.so so it cannot
+# preempt mt6785/libpq_prot.so, and libgpu_aux.so GPUAUXBufferQueue
+# OBJECT_LIFETIME_WEAK RefBase trampoline.
 # They are committed directly to the vendor tree and deliberately kept out of the
 # extraction list so extract-files.py cannot replace them with the stock ROM copies.
 # vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
@@ -1202,10 +1210,19 @@ vendor/lib64/libOpenCL.so|eeedcf1201582eaaf327214d0d14504b6ec61930
 vendor/lib64/libappgamepq.so
 vendor/lib64/libgamehdr.so
 vendor/lib64/libgpd9.so|9dd07a0534add5d8baaaa83c891564a06edb3000
-vendor/lib64/libion_mtk.so
+# ION shim (Linux 6.6) - vendor/lib{,64}/libion_mtk.so (DMA-BUF heap /
+# /dev/camera-mem compatibility shim) and vendor/lib{,64}/libion.so (forwarding
+# wrapper from ksu_rosemary_66_overlay to ion_shim_* in libion_mtk.so) are
+# committed directly in vendor/xiaomi/rosemary so AOSP's stub vendor libion.so
+# cannot shadow libion_mtk.so's ion_import/ion_open symbols in BFS load order.
+# Keep both out of extraction so extract-files.py does not restore stock /dev/ion.
+# vendor/lib/libion.so
+# vendor/lib64/libion.so
+# vendor/lib/libion_mtk.so
+# vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
-vendor/lib64/libmml.so
-vendor/lib64/libpqframework.so
+# vendor/lib64/libmml.so (replaced by gale Linux 6.6 build; see # PQ)
+# vendor/lib64/libpqframework.so (replaced by gale Linux 6.6 build; see # PQ)
 vendor/lib64/libpqparamparser.so
 vendor/lib64/mt6785/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/mt6785/libmcv_runtime.mtk.so;SYMLINK=vendor/lib64/libmcv_runtime.mtk.so
@@ -1315,8 +1332,18 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
 
 # Media
-vendor/bin/vpud
-vendor/etc/init/vpud.rc
+# Replaced for Linux 6.6 by gale 64-bit v3avpud-64b and libvcodec*_v3a stack committed
+# directly in vendor/xiaomi/rosemary (with libvcodecdrv_v3a.so patched to unlock
+# 4096x2176 HEVC/VP9 decode matching media_codecs_c2.xml):
+# vendor/bin/v3avpud-64b
+# vendor/etc/init/v3avpud-64b.rc
+# vendor/lib64/libvcodec_oal.so
+# vendor/lib64/libvcodec_utility_v3a.so
+# vendor/lib64/libvcodecdrv_header_stub.so
+# vendor/lib64/libvcodecdrv_v3a.so
+# vendor/lib64/libvpudv3a_vcodec.so
+# vendor/bin/vpud
+# vendor/etc/init/vpud.rc
 vendor/etc/mtk_platform_codecs_config.xml
 vendor/lib/libHEVCdec_sa.ca7.android.so;DISABLE_CHECKELF
 vendor/lib/libJpgEncPipe.so
@@ -1329,7 +1356,7 @@ vendor/lib/libh264dec_se.ca7.so;DISABLE_CHECKELF
 vendor/lib/libh264enc_sa.ca7.so;DISABLE_CHECKELF
 vendor/lib/libhdrvideo.so
 vendor/lib/libhevce_sb.ca7.android.so;DISABLE_CHECKELF
-vendor/lib/libion_mtk.so
+# vendor/lib/libion_mtk.so (replaced by Linux 6.6 DMA-BUF shim; see # Graphics)
 vendor/lib/libion_ulit.so
 vendor/lib/libjpeg-alpha-oal_vendor.so
 vendor/lib/libjpeg-alpha_vendor.so
@@ -1363,25 +1390,40 @@ vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
 vendor/lib64/libmp3dec_mtk.so
 vendor/lib64/libthha.so;DISABLE_CHECKELF
-vendor/lib64/libvcodec_oal.so
-vendor/lib64/libvcodecdrv_header_stub.so
+# vendor/lib64/libvcodec_oal.so (replaced by gale Linux 6.6 build; see # Media)
+# vendor/lib64/libvcodecdrv_header_stub.so (replaced by gale Linux 6.6 build; see # Media)
 vendor/lib64/libvideofilter_only.so
 vendor/lib64/libvpu.so
 vendor/lib64/libvpu5.so
 vendor/lib64/mt6785/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
 
 # Media (Codec2)
+# Replaced for Linux 6.6 by gale AIDL android.hardware.media.c2-mediatek HAL and
+# supporting v3a/Codec2 libraries committed directly in vendor/xiaomi/rosemary
+# (libcodec2_mtk_{vdec,venc}.so patched to link libdpfw_mt6768 and libpqparam_hwc68):
+# vendor/bin/hw/android.hardware.media.c2-mediatek
+# vendor/etc/init/android.hardware.media.c2-mediatek.rc
+# vendor/etc/vintf/manifest/manifest_media_c2_default.xml
+# vendor/lib64/libcodec2_fsr.so
+# vendor/lib64/libcodec2_mtk_c2store.so
+# vendor/lib64/libcodec2_mtk_vdec.so
+# vendor/lib64/libcodec2_mtk_venc.so
+# vendor/lib64/libcodec2_vpp_fa_plugin.so
+# vendor/lib64/libcodec2_vpp_mi_plugin.so
+# vendor/lib64/libcodec2_vpp_qt_plugin.so
+# vendor/lib64/libcodec2_vpp_rs_plugin.so
+# vendor/lib64/libformatter-mtk.so
 system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v33.so;FIX_SONAME
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b;SYMLINK=vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
+# vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b;SYMLINK=vendor/bin/hw/android.hardware.media.c2@1.2-mediatek
+# vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc
+# vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
 vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so
-vendor/lib64/libcodec2_mtk_venc.so
+# vendor/lib64/libcodec2_mtk_c2store.so
+# vendor/lib64/libcodec2_mtk_vdec.so
+# vendor/lib64/libcodec2_mtk_venc.so
 vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_soft_mtk_alacdec.so
@@ -1389,8 +1431,8 @@ vendor/lib64/libcodec2_soft_mtk_apedec.so
 vendor/lib64/libcodec2_soft_mtk_imaadpcmdec.so
 vendor/lib64/libcodec2_soft_mtk_mp3dec.so
 vendor/lib64/libcodec2_soft_mtk_msadpcmdec.so
-vendor/lib64/libcodec2_vpp_qt_plugin.so
-vendor/lib64/libcodec2_vpp_rs_plugin.so
+# vendor/lib64/libcodec2_vpp_qt_plugin.so
+# vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
 vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
 
@@ -1466,9 +1508,17 @@ vendor/lib64/libdynamiclog.so
 vendor/lib64/vendor.mediatek.hardware.power@2.0.so
 
 # PQ
-vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
-vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
-vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
+# Replaced for Linux 6.6 by gale AIDL PQ service (vendor.mediatek.hardware.pq@2.2-service
+# linking vendor.mediatek.hardware.pq_aidl-impl.so) committed directly in
+# vendor/xiaomi/rosemary; keep pq@2.0..2.15 libs for libpqparamparser.so.
+# vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
+# vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
+# vendor/etc/pq_flag.xml
+# vendor/etc/vintf/manifest/manifest_pq.xml
+# vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
+# vendor/lib64/libpq_sec.so
+# vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so
+# vendor/lib64/vendor.mediatek.hardware.pq_aidl-impl.so
 vendor/lib64/libpq_cust_base.so
 vendor/lib64/mt6785/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.1.so

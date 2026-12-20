@@ -13,6 +13,9 @@ type vendor_sysfs_mali_powerhint, fs_type, sysfs_type;
 # DRAM
 type vendor_sysfs_dram, fs_type, sysfs_type;
 
+# Display PQ
+type vendor_disp_pq_data_file, data_file_type, file_type;
+
 # Touchpanel
 type sysfs_touchpanel, sysfs_type, fs_type;
 
