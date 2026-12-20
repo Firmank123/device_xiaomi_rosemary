@@ -2,7 +2,10 @@
 
 #include <aidl/android/hardware/graphics/allocator/AllocationError.h>
 #include <aidl/android/hardware/graphics/allocator/AllocationResult.h>
+#include <aidl/android/hardware/graphics/allocator/BufferDescriptorInfo.h>
 #include <aidl/android/hardware/graphics/allocator/IAllocator.h>
+#include <aidl/android/hardware/graphics/common/BufferUsage.h>
+#include <aidl/android/hardware/graphics/common/PixelFormat.h>
 #include <aidlcommonsupport/NativeHandle.h>
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
@@ -12,7 +15,10 @@
 #include <cutils/native_handle.h>
 #include <hidl/HidlTransportSupport.h>
 
+#include <algorithm>
 #include <cstdint>
+#include <cstring>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <vector>
@@ -21,7 +27,11 @@ namespace {
 
 using ::aidl::android::hardware::graphics::allocator::AllocationError;
 using ::aidl::android::hardware::graphics::allocator::AllocationResult;
+using AidlBufferDescriptorInfo =
+        ::aidl::android::hardware::graphics::allocator::BufferDescriptorInfo;
 using AidlIAllocator = ::aidl::android::hardware::graphics::allocator::IAllocator;
+using AidlBufferUsage = ::aidl::android::hardware::graphics::common::BufferUsage;
+using AidlPixelFormat = ::aidl::android::hardware::graphics::common::PixelFormat;
 using ::android::hardware::Return;
 using ::android::hardware::Void;
 using ::android::hardware::hidl_handle;
@@ -31,6 +41,68 @@ using MapperError = ::android::hardware::graphics::mapper::V4_0::Error;
 
 constexpr const char* kAidlAllocatorService =
         "android.hardware.graphics.allocator.IAllocator/default";
+constexpr uint32_t kMapper4DescriptorHeader = 0x28;
+constexpr size_t kMapper4DescriptorHeaderSize = 0x24;
+constexpr size_t kAidlRawDescriptorSize = 0xa0;
+
+template <typename T>
+T readField(const std::vector<uint8_t>& buf, size_t offset) {
+    T value{};
+    std::memcpy(&value, buf.data() + offset, sizeof(T));
+    return value;
+}
+
+// Decode the buffer descriptor produced by android.hardware.graphics.mapper@4.0-impl-mediatek.so:
+//   [0x00..0x03] uint32_t magic (0x28)
+//   [0x04..0x07] uint32_t width
+//   [0x08..0x0b] uint32_t height
+//   [0x0c..0x0f] uint32_t layerCount
+//   [0x10..0x13] int32_t  format
+//   [0x14..0x1b] uint64_t usage
+//   [0x1c..0x23] uint64_t reservedSize
+//   [0x24..end]  null-terminated ASCII name
+bool decodeMapper4Descriptor(const std::vector<uint8_t>& desc, AidlBufferDescriptorInfo* out) {
+    if (desc.size() < kMapper4DescriptorHeaderSize + 1) {
+        return false;
+    }
+    if (readField<uint32_t>(desc, 0x00) != kMapper4DescriptorHeader) {
+        return false;
+    }
+
+    const uint32_t width = readField<uint32_t>(desc, 0x04);
+    const uint32_t height = readField<uint32_t>(desc, 0x08);
+    const uint32_t layerCount = readField<uint32_t>(desc, 0x0c);
+    const int32_t format = readField<int32_t>(desc, 0x10);
+    const uint64_t usage = readField<uint64_t>(desc, 0x14);
+    const uint64_t reservedSize = readField<uint64_t>(desc, 0x1c);
+
+    constexpr uint32_t kMaxInt32 = static_cast<uint32_t>(std::numeric_limits<int32_t>::max());
+    if (width == 0 || height == 0 || layerCount == 0 ||
+        width > kMaxInt32 || height > kMaxInt32 || layerCount > kMaxInt32 ||
+        reservedSize > static_cast<uint64_t>(std::numeric_limits<int64_t>::max())) {
+        return false;
+    }
+
+    out->name.fill(0);
+    const size_t avail = desc.size() - kMapper4DescriptorHeaderSize;
+    const size_t maxCopy = std::min(avail, out->name.size() - 1);
+    const void* nul = std::memchr(desc.data() + kMapper4DescriptorHeaderSize, '\0', maxCopy);
+    const size_t copyLen = nul
+            ? static_cast<const uint8_t*>(nul) - (desc.data() + kMapper4DescriptorHeaderSize)
+            : maxCopy;
+    if (copyLen > 0) {
+        std::memcpy(out->name.data(), desc.data() + kMapper4DescriptorHeaderSize, copyLen);
+    }
+
+    out->width = static_cast<int32_t>(width);
+    out->height = static_cast<int32_t>(height);
+    out->layerCount = static_cast<int32_t>(layerCount);
+    out->format = static_cast<AidlPixelFormat>(format);
+    out->usage = static_cast<AidlBufferUsage>(static_cast<int64_t>(usage));
+    out->reservedSize = static_cast<int64_t>(reservedSize);
+    out->additionalOptions.clear();
+    return true;
+}
 
 MapperError mapAllocationError(int32_t error) {
     switch (static_cast<AllocationError>(error)) {
@@ -50,6 +122,14 @@ class Gralloc4BridgeAllocator : public HidlIAllocator {
     Return<void> allocate(const hidl_vec<uint8_t>& descriptor, uint32_t count,
                           allocate_cb _hidl_cb) override {
         std::vector<uint8_t> desc(descriptor.begin(), descriptor.end());
+        AidlBufferDescriptorInfo info;
+        const bool useAllocate2 = decodeMapper4Descriptor(desc, &info);
+        if (!useAllocate2 && desc.size() != kAidlRawDescriptorSize) {
+            LOG(ERROR) << "Unsupported buffer descriptor (size=" << desc.size() << ")";
+            _hidl_cb(MapperError::BAD_DESCRIPTOR, 0, {});
+            return Void();
+        }
+
         AllocationResult result;
 
         auto allocator = getAidlAllocator();
@@ -60,6 +140,9 @@ class Gralloc4BridgeAllocator : public HidlIAllocator {
         }
 
         auto callAllocate = [&](const std::shared_ptr<AidlIAllocator>& proxy) {
+            if (useAllocate2) {
+                return proxy->allocate2(info, static_cast<int32_t>(count), &result);
+            }
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
             return proxy->allocate(desc, static_cast<int32_t>(count), &result);
