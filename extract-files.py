@@ -60,6 +60,87 @@ def blob_fixup_graphic_buffer_size(
                 f.seek(int(offset[:-1], 16))
                 f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
 
+def blob_fixup_dpframework_pq_stubs(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+
+    # PQConfig::updatePQServiceStatus(): skip dead HIDL pq@2.0::tryGetService()
+    # lookup (only AIDL IPictureQuality_AIDL is registered on Linux 6.6) and
+    # report m_PQServiceStatus = 3 (matching constructor when m_PQSupport == 0).
+    upd_orig = bytes.fromhex(
+        'ffc302d1fd7b08a9fd030291f54b00f9'
+        'f44f0aa955d03bd5f30300aaa81640f9'
+    )
+    upd_patch = bytes.fromhex('68008052080400b960008052c0035fd6')
+    if data.count(upd_orig) == 1:
+        pos = data.index(upd_orig)
+        data[pos : pos + len(upd_patch)] = upd_patch
+    elif upd_patch not in data:
+        raise ValueError(f'{file_path}: PQConfig::updatePQServiceStatus pattern not found')
+
+    # PQTuningBuffer::isValid(): return 0 silently when PQ service is unavailable
+    # instead of spamming E/PQ: [PQ][PQTuningBuffer] PQ Service is not ready.
+    val_orig = bytes.fromhex('680200359dc802940001003461fbff90a2fbffd021741891')
+    val_patch = bytes.fromhex('680200359dc802942002003507000014a2fbffd021741891')
+    if data.count(val_orig) == 1:
+        pos = data.index(val_orig)
+        data[pos : pos + len(val_patch)] = val_patch
+    elif data.count(val_patch) != 1:
+        raise ValueError(f'{file_path}: PQTuningBuffer::isValid pattern not found')
+
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
+
+def blob_fixup_gpu_aux_refbase(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    import struct
+
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+
+    # GuiExtAuxDestroyBufferQueue() destroys an embedded GPUAUXBufferQueue
+    # (RefBase) in-place without sp<>, triggering W/RefBase explicit-destruction
+    # 16-frame CallStack unwind every ~40ms during GPU RenderEngine fallback.
+    # Redirect `bl RefBase::RefBase()` to a trampoline in the trailing zero-pad
+    # of PT_LOAD[4] that sets mRefs->mFlags |= OBJECT_LIFETIME_WEAK (1).
+    call_orig = bytes.fromhex('f30300aae80700f95a240094480000d0')
+    call_patch = bytes.fromhex('f30300aae80700f93e250014480000d0')
+    trampoline_off = 0x1b9f0
+    trampoline = bytes.fromhex('1cffff97680640f9091140b929010032091100b9bedaff17')
+
+    if data.count(call_orig) == 1:
+        pos = data.index(call_orig)
+        if data[trampoline_off : trampoline_off + len(trampoline)] != bytes(len(trampoline)):
+            raise ValueError(f'{file_path}: trampoline slot at 0x{trampoline_off:x} is not empty')
+        p_off, _, _, p_filesz, p_memsz = struct.unpack_from('<QQQQQ', data, 0x128)
+        if p_off != 0xb000 or p_filesz != 0x109f0 or p_memsz != 0x109f0:
+            raise ValueError(
+                f'{file_path}: unexpected PT_LOAD[4] off=0x{p_off:x} '
+                f'filesz=0x{p_filesz:x} memsz=0x{p_memsz:x}'
+            )
+        data[pos : pos + len(call_patch)] = call_patch
+        data[trampoline_off : trampoline_off + len(trampoline)] = trampoline
+        struct.pack_into('<Q', data, 0x140, 0x10a10)
+        struct.pack_into('<Q', data, 0x148, 0x10a10)
+    elif data.count(call_patch) != 1:
+        raise ValueError(f'{file_path}: GPUAUXBufferQueue RefBase call pattern not found')
+
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
@@ -176,6 +257,34 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmtkcam_3rdparty.customer.so',
     ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
+    'vendor/bin/hw/vendor.mediatek.hardware.mms-service': blob_fixup()
+        .binary_regex_replace(
+            b'\xe0\x03\x14\xaa\x21\x00\x80\x52\x74\x3e\x00\xf9',
+            b'\xe0\x03\x14\xaa\x41\x00\x80\x52\x74\x3e\x00\xf9',
+        )
+        .binary_regex_replace(
+            b'\xe0\x03\x13\xaa\x21\x00\x80\x52\x13\x3d\x00\xf9',
+            b'\xe0\x03\x13\xaa\x41\x00\x80\x52\x13\x3d\x00\xf9',
+        ),
+    'vendor/lib64/hw/hwcomposer.mt6785.so': blob_fixup()
+        .remove_needed('libpq_s68.so')
+        .binary_regex_replace(
+            b'\xa1\x00\x80\x52\xe0\x03\x13\xaa\xbe\x42\x03\x94',
+            b'\xc1\x00\x80\x52\xe0\x03\x13\xaa\xbe\x42\x03\x94',
+        )
+        .binary_regex_replace(
+            b'\xa1\x00\x80\x52\x8a\xf5\x02\x94\x08\x17\x40\xf9',
+            b'\xc1\x00\x80\x52\x8a\xf5\x02\x94\x08\x17\x40\xf9',
+        ),
+    'vendor/lib64/libgpu_aux.so': blob_fixup()
+        .binary_regex_replace(
+            b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x21\x00\x80\x52\xb4\x02\x00\xf9',
+            b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x41\x00\x80\x52\xb4\x02\x00\xf9',
+        )
+        .call(blob_fixup_gpu_aux_refbase),
+    'vendor/lib64/mt6785/libdpframework.so': blob_fixup()
+        .remove_needed('libion.so')
+        .call(blob_fixup_dpframework_pq_stubs),
     'vendor/lib64/libdlbdsservice.so': blob_fixup()
         .replace_needed("libstagefright_foundation.so", "libstagefright_foundation-v33.so"),
 }  # fmt: skip
