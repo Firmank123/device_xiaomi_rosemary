@@ -60,6 +60,87 @@ def blob_fixup_graphic_buffer_size(
                 f.seek(int(offset[:-1], 16))
                 f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
 
+def blob_fixup_dpframework_pq_stubs(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+
+    # PQConfig::updatePQServiceStatus(): skip dead HIDL pq@2.0::tryGetService()
+    # lookup (only AIDL IPictureQuality_AIDL is registered on Linux 6.6) and
+    # report m_PQServiceStatus = 3 (matching constructor when m_PQSupport == 0).
+    upd_orig = bytes.fromhex(
+        'ffc302d1fd7b08a9fd030291f54b00f9'
+        'f44f0aa955d03bd5f30300aaa81640f9'
+    )
+    upd_patch = bytes.fromhex('68008052080400b960008052c0035fd6')
+    if data.count(upd_orig) == 1:
+        pos = data.index(upd_orig)
+        data[pos : pos + len(upd_patch)] = upd_patch
+    elif upd_patch not in data:
+        raise ValueError(f'{file_path}: PQConfig::updatePQServiceStatus pattern not found')
+
+    # PQTuningBuffer::isValid(): return 0 silently when PQ service is unavailable
+    # instead of spamming E/PQ: [PQ][PQTuningBuffer] PQ Service is not ready.
+    val_orig = bytes.fromhex('680200359dc802940001003461fbff90a2fbffd021741891')
+    val_patch = bytes.fromhex('680200359dc802942002003507000014a2fbffd021741891')
+    if data.count(val_orig) == 1:
+        pos = data.index(val_orig)
+        data[pos : pos + len(val_patch)] = val_patch
+    elif data.count(val_patch) != 1:
+        raise ValueError(f'{file_path}: PQTuningBuffer::isValid pattern not found')
+
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
+
+def blob_fixup_gpu_aux_refbase(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    import struct
+
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+
+    # GuiExtAuxDestroyBufferQueue() destroys an embedded GPUAUXBufferQueue
+    # (RefBase) in-place without sp<>, triggering W/RefBase explicit-destruction
+    # 16-frame CallStack unwind every ~40ms during GPU RenderEngine fallback.
+    # Redirect `bl RefBase::RefBase()` to a trampoline in the trailing zero-pad
+    # of PT_LOAD[4] that sets mRefs->mFlags |= OBJECT_LIFETIME_WEAK (1).
+    call_orig = bytes.fromhex('f30300aae80700f95a240094480000d0')
+    call_patch = bytes.fromhex('f30300aae80700f93e250014480000d0')
+    trampoline_off = 0x1b9f0
+    trampoline = bytes.fromhex('1cffff97680640f9091140b929010032091100b9bedaff17')
+
+    if data.count(call_orig) == 1:
+        pos = data.index(call_orig)
+        if data[trampoline_off : trampoline_off + len(trampoline)] != bytes(len(trampoline)):
+            raise ValueError(f'{file_path}: trampoline slot at 0x{trampoline_off:x} is not empty')
+        p_off, _, _, p_filesz, p_memsz = struct.unpack_from('<QQQQQ', data, 0x128)
+        if p_off != 0xb000 or p_filesz != 0x109f0 or p_memsz != 0x109f0:
+            raise ValueError(
+                f'{file_path}: unexpected PT_LOAD[4] off=0x{p_off:x} '
+                f'filesz=0x{p_filesz:x} memsz=0x{p_memsz:x}'
+            )
+        data[pos : pos + len(call_patch)] = call_patch
+        data[trampoline_off : trampoline_off + len(trampoline)] = trampoline
+        struct.pack_into('<Q', data, 0x140, 0x10a10)
+        struct.pack_into('<Q', data, 0x148, 0x10a10)
+    elif data.count(call_patch) != 1:
+        raise ValueError(f'{file_path}: GPUAUXBufferQueue RefBase call pattern not found')
+
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
@@ -238,6 +319,68 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libion.so')
         .add_needed('libdpfw_mms_66.so')
         .replace_needed('libpqparamparser.so', 'libpqparam_hwc68.so'),
+    'vendor/bin/hw/vendor.mediatek.hardware.mms-service': blob_fixup()
+        .remove_needed('libion.so')
+        .add_needed('libdpframework.so')
+        .binary_regex_replace(
+            b'\xe0\x03\x14\xaa\x21\x00\x80\x52\x74\x3e\x00\xf9',
+            b'\xe0\x03\x14\xaa\x41\x00\x80\x52\x74\x3e\x00\xf9',
+        )
+        .binary_regex_replace(
+            b'\xe0\x03\x13\xaa\x21\x00\x80\x52\x13\x3d\x00\xf9',
+            b'\xe0\x03\x13\xaa\x41\x00\x80\x52\x13\x3d\x00\xf9',
+        ),
+    'vendor/lib64/hw/hwcomposer.mt6785.so': blob_fixup()
+        .replace_needed('libdpfw_mt6768.so', 'libdpframework.so')
+        .add_needed('libdpfw_mms_66.so')
+        .remove_needed('libpq_s68.so')
+        .binary_regex_replace(
+            b'\xa1\x00\x80\x52\xe0\x03\x13\xaa\xbe\x42\x03\x94',
+            b'\xc1\x00\x80\x52\xe0\x03\x13\xaa\xbe\x42\x03\x94',
+        )
+        .binary_regex_replace(
+            b'\xa1\x00\x80\x52\x8a\xf5\x02\x94\x08\x17\x40\xf9',
+            b'\xc1\x00\x80\x52\x8a\xf5\x02\x94\x08\x17\x40\xf9',
+        )
+        # Keep worst-case YUV alignment probe even (srcW-2, srcH-2) so mt6785
+        # libdpframework DpAsyncBlitStream::queryHWSupport does not reject odd
+        # dimensions with "invalid src width alignment" (NSET:10505).
+        .binary_regex_replace(
+            b'\xc8\x02\x05\x2a\x1f\x05\x0d\x72\x80\x01\x00\x54\xa0\x06\x00\x51\x61\x06\x00\x51\x22\x0b\x00\x11\x43\x0b\x00\x11',
+            b'\xc8\x02\x05\x2a\x1f\x05\x0d\x72\x80\x01\x00\x54\xa0\x0a\x00\x51\x61\x0a\x00\x51\x22\x0b\x00\x11\x43\x0b\x00\x11',
+        )
+        # Route non-protected HDR layers to SurfaceFlinger GPU client
+        # composition in DeviceCapability::isMMLayerValid() while keeping
+        # HWCMediator::displayGetHdrCapability() intact so apps (DevCheck,
+        # YouTube, Netflix) still detect HDR10/HDR10+/HLG/Dolby Vision support.
+        # On Linux 6.6 MT6785 HWC device composition lacks HLG/BT2020 tone
+        # mapping (causing washed-out colors), whereas GPU composition applies
+        # the HLG/PQ transfer correctly. Protected/secure Widevine L1 buffers
+        # (bit 14 BufferUsage::PROTECTED or bit 28 MTK GRALLOC_USAGE_SECURE)
+        # remain on HWC device composition since RenderEngine has no protected
+        # context.
+        .binary_regex_replace(
+            b'\x88\x00\x00\x36\x89\x18\x00\x34\xc8\x02\x1c\x32\x04\x00\x00\x14',
+            b'\x88\x00\x00\x36\x48\x9b\x40\xb9\x08\x39\x48\x2a\x48\x18\x70\x36',
+        ),
+    'vendor/lib64/libgpu_aux.so': blob_fixup()
+        .replace_needed('libdpfw_mt6768.so', 'libdpframework.so')
+        .add_needed('libdpfw_mms_66.so')
+        .binary_regex_replace(
+            b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x21\x00\x80\x52\xb4\x02\x00\xf9',
+            b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x41\x00\x80\x52\xb4\x02\x00\xf9',
+        )
+        .call(blob_fixup_gpu_aux_refbase),
+    'vendor/lib64/libgralloc_extra.so': blob_fixup()
+        .replace_needed('libion.so', 'libion_mtk.so')
+        # ge_perform_ion_debug(): stub direct ION ioctl (0xc0104906, ENOTTY on 6.6)
+        .binary_regex_replace(
+            b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\x58\x0d\x00\x94\xf4\x03\x00\x2a',
+            b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\xe0\x03\x1f\x2a\xf4\x03\x00\x2a',
+        ),
+    'vendor/lib64/mt6785/libdpframework.so': blob_fixup()
+        .remove_needed('libion.so')
+        .call(blob_fixup_dpframework_pq_stubs),
     'vendor/lib64/libdlbdsservice.so': blob_fixup()
         .replace_needed("libstagefright_foundation.so", "libstagefright_foundation-v33.so"),
 }  # fmt: skip

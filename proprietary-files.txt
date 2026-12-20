@@ -945,7 +945,7 @@ vendor/lib64/libscltm.so
 # Display - from gale OS2.0.209.0.VGPMIXM
 vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek|5e1bb8460d991cd145afaf17b3c7409fb1264883
 vendor/bin/hw/android.hardware.graphics.composer@3.3-service|fad3a41e797296c414df2db68cf85149002d10fe
-vendor/bin/hw/vendor.mediatek.hardware.mms-service|81c5d771202d00bd65d78a719c4f17b4b1b3317c
+vendor/bin/hw/vendor.mediatek.hardware.mms-service|81c5d771202d00bd65d78a719c4f17b4b1b3317c|efdfb1dfbf69d2a4e6fcd8f732ba6da385de3af6
 vendor/etc/gralloc/cam.xml|38d3140fb1c1faecaffb30bcd2e2c28177bf8ab9
 vendor/etc/gralloc/dpu.xml|96bc2fa0aff5b838f5ff0780de03dffaf2d2187d
 vendor/etc/gralloc/dpu_aeu.xml|e8d574f08b52281c3186591771d423fbdec0e0d6
@@ -961,14 +961,14 @@ vendor/etc/vintf/manifest/mapper.mediatek.xml|4fdb0e542c7b1aac44d73425b4265f6501
 vendor/lib64/arm.graphics-V5-ndk.so|bfd15c1425144277a9473dce0b1f65cebac2dbfd
 vendor/lib64/arm.mali.platform-V2-ndk.so|0b676db8542e1730b0aaa6c255a4364b3f657aa5
 vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so|7664dacec5832a38daf3cb2ec64cc877e6f326f9
-vendor/lib64/hw/hwcomposer.mt6785.so|449e7d1d1b3aaf31a958420ea85152769defebd1
+vendor/lib64/hw/hwcomposer.mt6785.so|449e7d1d1b3aaf31a958420ea85152769defebd1|6af430a22c5ca1dae589483864dd6dbd184c7a59
 vendor/lib64/hw/mapper.mediatek.so|b179b1dce5cf106140d6fb5b62305e2c2b7fd7c6|0a6b3d60ee6be40fa0d96005e444ffdee90c4756
 vendor/lib64/libcomposer_ext.so|f263b48b10c0009e63208cdb2c4130a7f06471bb
 vendor/lib64/libdpfw_mt6768.so|86c924485f3b085bdb2b49224e431993ce9426e7|7ae3884616e1e56acc8bf07cd976b9bd60d28176
 vendor/lib64/libged.so|d236c655ebc4f062b1fef7b3d64fcaf1db756cb4
-vendor/lib64/libgpu_aux.so|f47b2505b9bb2509b82dfbad7a759f314ab4b3d1
+vendor/lib64/libgpu_aux.so|f47b2505b9bb2509b82dfbad7a759f314ab4b3d1|4cea0871953787f3aab9534cf752b476de134b74
 vendor/lib64/libgpud.so|24625953c9dc5e68486dea457ad8a27d811a5aed
-vendor/lib64/libgralloc_extra.so|ac9b26ccc4f24eba83488fc5730b8766121a69f7
+vendor/lib64/libgralloc_extra.so|ac9b26ccc4f24eba83488fc5730b8766121a69f7|020d4e4cce2f419b7223383d2767285dbd1f09ce
 vendor/lib64/libgralloc_metadata.so|ce484205b26c7d8746493090e9c28656ea6a2322|e63937943ca5f0798e38a009da37be1f25b2585f
 vendor/lib64/libgralloctypes_mtk.so|e0bc67b5802e05b3b5e31f9782023568196c77a8|f549a7b67603244a366aca45e7df105b44c07bfb
 vendor/lib64/libm68.so|c1ac2f1d2ff3d2eec2be0d442c333417a94f824b
