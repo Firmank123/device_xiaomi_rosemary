@@ -1811,7 +1811,6 @@ vendor/etc/thermal-camera2.conf
 vendor/etc/thermal-chg-only.conf
 vendor/etc/thermal-map.conf
 vendor/etc/thermal-nolimits.conf
-vendor/etc/thermal-normal.conf
 vendor/etc/thermal-phone.conf
 vendor/etc/thermal-tgame.conf
 vendor/etc/thermal-youtube.conf
