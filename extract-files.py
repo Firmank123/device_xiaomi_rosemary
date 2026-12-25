@@ -331,15 +331,16 @@ blob_fixups: blob_fixups_user_type = {
         # Route non-protected HDR layers to SurfaceFlinger GPU client
         # composition in DeviceCapability::isMMLayerValid() while keeping
         # HWCMediator::displayGetHdrCapability() intact so apps (DevCheck,
-        # YouTube, Netflix) still detect HDR10/HDR10+/HLG support. On Linux 6.6
-        # MT6785 HWC device composition lacks HLG/BT2020 tone mapping (causing
-        # washed-out colors), whereas GPU composition applies the HLG/PQ
-        # transfer correctly. Protected (Widevine L1, BufferUsage::PROTECTED)
-        # HDR buffers remain on HWC device composition since RenderEngine has
-        # no protected context.
+        # YouTube, Netflix) still detect HDR10/HDR10+/HLG/Dolby Vision support.
+        # On Linux 6.6 MT6785 HWC device composition lacks HLG/BT2020 tone
+        # mapping (causing washed-out colors), whereas GPU composition applies
+        # the HLG/PQ transfer correctly. Protected/secure Widevine L1 buffers
+        # (bit 14 BufferUsage::PROTECTED or bit 28 MTK GRALLOC_USAGE_SECURE)
+        # remain on HWC device composition since RenderEngine has no protected
+        # context.
         .binary_regex_replace(
             b'\x88\x00\x00\x36\x89\x18\x00\x34\xc8\x02\x1c\x32\x04\x00\x00\x14',
-            b'\x88\x00\x00\x36\x89\x18\x00\x34\x48\x9b\x40\xb9\x48\x18\x70\x36',
+            b'\x88\x00\x00\x36\x48\x9b\x40\xb9\x08\x39\x48\x2a\x48\x18\x70\x36',
         ),
     'vendor/lib64/libgpu_aux.so': blob_fixup()
         .binary_regex_replace(
