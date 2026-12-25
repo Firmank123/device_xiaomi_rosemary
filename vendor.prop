@@ -73,8 +73,6 @@ persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
 ro.vendor.camera3.zsl.default=270
 ro.vendor.mtk_zsdhdr_support=1
 ro.vendor.mtk_slow_motion_support=1
-ro.mtk_cam_dualzoom_support=1
-ro.mtk_cam_stereo_camera_support=1
 ro.vendor.mtk_camera_app_version=3
 
 # Dolby
@@ -200,7 +198,6 @@ ro.vendor.mtk_uicc_clf=1
 persist.radio.multisim.config=dsds
 persist.vendor.radio.msimmode=dsds
 ro.vendor.radio.max.multisim=dsds
-ro.telephony.sim.count=2
 telephony.active_modems.max_count=2
 ro.telephony.iwlan_operation_mode=AP-assisted
 persist.vendor.radio.fd.counter=150
@@ -280,7 +277,6 @@ ro.vendor.mtk_tee_gp_support=1
 ro.hardware.kmsetkey=beanpod
 ro.hardware.gatekeeper=beanpod
 ro.vendor.mtk_microtrust_tee_support=1
-ro.mtk_key_manager_support=1
 
 # USB
 vendor.usb.controller=11201000.usb0

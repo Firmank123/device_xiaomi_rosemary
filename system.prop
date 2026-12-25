@@ -12,6 +12,8 @@ ro.bluetooth.wipower=false
 # Camera
 ro.camera.sound.forced=0
 ro.camera.relax_fixed_fps=true
+ro.mtk_cam_dualzoom_support=1
+ro.mtk_cam_stereo_camera_support=1
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
@@ -43,6 +45,12 @@ ro.miui.build.region=global
 ro.mtk_perf_simple_start_win=1
 ro.mtk_perf_fast_start_win=1
 ro.mtk_perf_response_time=1
+
+# Radio
+ro.telephony.sim.count=2
+
+# TEE
+ro.mtk_key_manager_support=1
 
 # USB
 ro.sys.usb.mtp.whql.enable=0
