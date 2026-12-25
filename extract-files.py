@@ -368,6 +368,15 @@ blob_fixups: blob_fixups_user_type = {
         # Load libion_mtk.so before libcodec2_vndk.so so static libion_legacy
         # exports in libcodec2_vndk.so cannot preempt ion_* in C2/dpframework.
         .add_needed('libion_mtk.so'),
+    (
+        'vendor/bin/v3avpud',
+        'vendor/lib/AVCSecureVdecCA.so',
+        'vendor/lib/VP9SecureVdecCA.so',
+        'vendor/lib/libvcodec_utility_v3a.so',
+        'vendor/lib/libvcodecdrv_header_stub.so',
+        'vendor/lib/libvpudv3a_vcodec.so',
+    ): blob_fixup()
+        .remove_needed('libion.so'),
     'vendor/lib64/libvcodecdrv_v3a.so': blob_fixup()
         # Vdec_Drv_H265_open(): allow 10-bit HEVC decode on MT6785 instead of
         # rejecting with "This HW not support 10bit" (-88).
