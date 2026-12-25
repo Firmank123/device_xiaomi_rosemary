@@ -1,0 +1,2 @@
+# Silence fstrim denials on /mnt/vendor/persist (blocked by Treble core-to-vendor neverallow)
+dontaudit vold persist_data_file:dir { r_dir_perms ioctl };

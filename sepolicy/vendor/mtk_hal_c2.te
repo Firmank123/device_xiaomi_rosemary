@@ -1,0 +1,2 @@
+# /dev/camera-mem access for libion_mtk DMA-BUF shim on Linux 6.6
+allow mtk_hal_c2 camera_isp_device:chr_file rw_file_perms;

@@ -22,6 +22,9 @@ vendor.sys.fp                                           u:object_r:vendor_finger
 # OEM
 persist.vendor.oem.btmac                                u:object_r:vendor_oem_btmac_prop:s0 exact
 ro.vendor.oem.btmac                                     u:object_r:vendor_oem_btmac_prop:s0 exact
+ro.vendor.oem.imei                                      u:object_r:vendor_oem_imei_prop:s0 exact
+ro.vendor.oem.imei1                                     u:object_r:vendor_oem_imei_prop:s0 exact
+ro.vendor.oem.imei2                                     u:object_r:vendor_oem_imei_prop:s0 exact
 ro.vendor.oem.psno                                      u:object_r:vendor_oem_psno_prop:s0 exact
 ro.vendor.oem.sno                                       u:object_r:vendor_oem_psno_prop:s0 exact
 

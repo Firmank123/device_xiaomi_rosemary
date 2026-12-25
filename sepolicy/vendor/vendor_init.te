@@ -12,3 +12,13 @@ rw_dir_file(vendor_init, sysfs_ged)
 
 set_prop(vendor_init, vendor_mtk_emcamera_prop)
 set_prop(vendor_init, vendor_mtk_hwc_debug_log_prop)
+
+# Allow init.mt6785.rc chown/chmod/restorecon_recursive on /mnt/rescue
+allow vendor_init cache_file:dir { r_dir_perms setattr };
+allow vendor_init cache_file:file getattr;
+
+# Allow init.volte_imsm_93.rc to remove /dev/radio/ptty*ims symlinks
+allow vendor_init mtk_radio_device:lnk_file unlink;
+
+# Allow creating /data/vendor_de/meta on first boot
+allow vendor_init vendor_userdir_file:dir { add_name write };
