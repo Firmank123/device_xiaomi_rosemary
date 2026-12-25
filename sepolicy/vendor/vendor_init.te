@@ -20,5 +20,6 @@ allow vendor_init cache_file:file getattr;
 # Allow init.volte_imsm_93.rc to remove /dev/radio/ptty*ims symlinks
 allow vendor_init mtk_radio_device:lnk_file unlink;
 
-# Allow creating /data/vendor_de/meta on first boot
-allow vendor_init vendor_userdir_file:dir { add_name write };
+# Silence vendor_init mkdir attempts under /data/vendor_de (e.g. init.cccimdinit.rc);
+# system/sepolicy/private/vold.te neverallows non-vold writes to vendor_userdir_file.
+dontaudit vendor_init vendor_userdir_file:dir { add_name write };
