@@ -11,6 +11,7 @@ ro.bluetooth.wipower=false
 
 # Camera
 ro.camera.sound.forced=0
+ro.camera.relax_fixed_fps=true
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true

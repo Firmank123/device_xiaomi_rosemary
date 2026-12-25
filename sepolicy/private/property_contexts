@@ -8,6 +8,7 @@ demo.near                                               u:object_r:exported_syst
 demo.far                                                u:object_r:exported_system_prop:s0
 demo.fb                                                 u:object_r:exported_system_prop:s0
 camera.sensor.                                          u:object_r:system_camera_prop:s0
+ro.camera.relax_fixed_fps                               u:object_r:system_camera_prop:s0 exact bool
 
 # Fingerprint
 gf.debug.dump_data                                      u:object_r:system_fingerprint_prop:s0
