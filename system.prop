@@ -11,6 +11,8 @@ ro.bluetooth.wipower=false
 
 # Camera
 ro.camera.sound.forced=0
+ro.mtk_cam_dualzoom_support=1
+ro.mtk_cam_stereo_camera_support=1
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
@@ -43,17 +45,20 @@ ro.mtk_perf_simple_start_win=1
 ro.mtk_perf_fast_start_win=1
 ro.mtk_perf_response_time=1
 
+# Radio
+ro.telephony.sim.count=2
+
 # Storage
 persist.sys.fuse.passthrough.enable=true
+
+# TEE
+ro.mtk_key_manager_support=1
 
 # USB
 ro.sys.usb.mtp.whql.enable=0
 ro.sys.usb.storage.type=mtp
 ro.sys.usb.bicr=no
 ro.sys.usb.charging.only=yes
-# Temporary for 6.6 bringup: force ADB enabled without auth
-persist.sys.shinkai_debug_enabled=1
-persist.sys.usb.config=adb
 
 # WiFi
 wifi.interface=wlan0
