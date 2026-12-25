@@ -203,30 +203,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
         .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so')
         .replace_needed('libui.so', 'libui-v32.so'),
-    'vendor/lib64/libcodec2_mtk_vdec.so': blob_fixup()
-        # Decoder emits 10-bit vertical-jump NV12; map the MTST/MJST format
-        # table entries and HWC format probes to the jump format (0x1ccd404c)
-        # expected by the MT6785 display pipeline.
-        .binary_regex_replace(
-            b'\x4d\x41\x43\x53\x4c\x40\xcd\x18\x4d\x54\x53\x54\x4c\x40\xcd\x10',
-            b'\x4d\x41\x43\x53\x4c\x40\xcd\x18\x4d\x4a\x53\x54\x4c\x40\xcd\x10',
-        )
-        .binary_regex_replace(
-            b'\x4a\x43\x53\x52\x4c\x40\xcd\x1c\x4d\x4a\x53\x54\x4c\x40\xcd\x14',
-            b'\x4a\x43\x53\x52\x4c\x40\xcd\x1c\x4d\x54\x53\x54\x4c\x40\xcd\x14',
-        )
-        .binary_regex_replace(
-            b'\xa5\x19\xa3\x72',
-            b'\xa5\x99\xa3\x72',
-        )
-        .binary_regex_replace(
-            b'\x05\x00\x00\x7f\x4c\x40\xcd\x18',
-            b'\x05\x00\x00\x7f\x4c\x40\xcd\x1c',
-        )
-        .binary_regex_replace(
-            b'\x4d\x54\x53\x54\x4c\x40\xcd\x18',
-            b'\x4d\x54\x53\x54\x4c\x40\xcd\x1c',
-        ),
     'vendor/lib64/libcodec2_soft_common-v31.so': blob_fixup()
         .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so')
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
@@ -290,12 +266,6 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xe0\x03\x13\xaa\x21\x00\x80\x52\x13\x3d\x00\xf9',
             b'\xe0\x03\x13\xaa\x41\x00\x80\x52\x13\x3d\x00\xf9',
-        )
-        # Map 10-bit vertical-jump NV12 (0x18cd404c) to the jump format
-        # (0x1ccd404c) expected by the MT6785 display pipeline.
-        .binary_regex_replace(
-            b'\xa0\x19\xa3\x72',
-            b'\xa0\x99\xa3\x72',
         ),
     'vendor/lib64/hw/hwcomposer.mt6785.so': blob_fixup()
         .remove_needed('libpq_s68.so')
@@ -313,20 +283,6 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xc8\x02\x05\x2a\x1f\x05\x0d\x72\x80\x01\x00\x54\xa0\x06\x00\x51\x61\x06\x00\x51\x22\x0b\x00\x11\x43\x0b\x00\x11',
             b'\xc8\x02\x05\x2a\x1f\x05\x0d\x72\x80\x01\x00\x54\xa0\x0a\x00\x51\x61\x0a\x00\x51\x22\x0b\x00\x11\x43\x0b\x00\x11',
-        )
-        # Map 10-bit vertical-jump NV12 (0x18cd404c) to the jump format
-        # (0x1ccd404c) expected by the MT6785 display pipeline.
-        .binary_regex_replace(
-            b'\xab\x19\xa3\x72',
-            b'\xab\x99\xa3\x72',
-        )
-        .binary_regex_replace(
-            b'\xa8\x19\xa3\x72',
-            b'\xa8\x99\xa3\x72',
-        )
-        .binary_regex_replace(
-            b'\xa0\x19\xa3\x72',
-            b'\xa0\x99\xa3\x72',
         )
         # Route non-protected HDR layers to SurfaceFlinger GPU client
         # composition in DeviceCapability::isMMLayerValid() while keeping
@@ -346,16 +302,6 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x21\x00\x80\x52\xb4\x02\x00\xf9',
             b'\xbb\x39\x00\x94\xe0\x03\x14\xaa\x41\x00\x80\x52\xb4\x02\x00\xf9',
-        )
-        # Map 10-bit vertical-jump NV12 (0x18cd404c) to the jump format
-        # (0x1ccd404c) expected by the MT6785 display pipeline.
-        .binary_regex_replace(
-            b'\xaf\x19\xa3\x72',
-            b'\xaf\x99\xa3\x72',
-        )
-        .binary_regex_replace(
-            b'\x4c\x40\xcd\x18',
-            b'\x4c\x40\xcd\x1c',
         )
         .call(blob_fixup_gpu_aux_refbase),
     'vendor/lib64/libgralloc_extra.so': blob_fixup()
