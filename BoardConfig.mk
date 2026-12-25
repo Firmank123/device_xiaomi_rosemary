@@ -155,7 +155,6 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-BOARD_VENDOR_SEPOLICY_DIRS += tools/selogger/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
@@ -211,3 +210,6 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
 # Inherit the proprietary files
 include vendor/xiaomi/rosemary/BoardConfigVendor.mk
+
+# Shinkai ROM version tag (Shinkai-Project_rosemary-6.6-...)
+SHINKAI_VERSION := $(CUSTOM_BUILD)-6.6-$(SHINKAI_PLATFORM_VERSION)-$(SHINKAI_BUILD_DATE)

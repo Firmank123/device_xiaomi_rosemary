@@ -324,10 +324,6 @@ PRODUCT_PACKAGES += \
     init.recovery.mt6785.rc \
     init.recovery.mt6785.sh
 
-# SELinux denial logger (userdebug/eng bring-up)
-PRODUCT_PACKAGES_DEBUG += \
-    selogger
-
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors@2.0-subhal-impl-1.0:64 \
