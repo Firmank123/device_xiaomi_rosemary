@@ -1,0 +1,5 @@
+# Allow xcap VoLTE XCAP networking and silence /system/etc/hosts probe
+net_domain(xcap)
+allow xcap self:capability net_admin;
+allow xcap self:udp_socket { bind create setattr setopt };
+dontaudit xcap system_file:file r_file_perms;

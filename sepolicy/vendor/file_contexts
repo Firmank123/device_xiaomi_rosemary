@@ -7,6 +7,10 @@
 
 # Boot control
 /(vendor|system/vendor)/bin/hw/android\.hardware\.boot-service\.mediatek        u:object_r:hal_bootctl_default_exec:s0
+/dev/block/by-name/rescue                                                       u:object_r:rescue_block_device:s0
+
+# BIP
+/dev/socket/bip_socket                                                          u:object_r:bip_socket:s0
 
 # Camera
 /dev/camera-mem                                                                                         u:object_r:camera_isp_device:s0

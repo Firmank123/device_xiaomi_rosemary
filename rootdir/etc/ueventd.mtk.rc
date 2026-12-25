@@ -87,8 +87,8 @@
 /dev/utr_tui              0660   system     system
 
 #elliptic sensor
-/dev/elliptic0            0644   system     system
-/dev/elliptic1            0644   system     system
+/dev/elliptic0            0660   system     system
+/dev/elliptic1            0660   system     system
 
 # Raw HID devices
 /dev/hidraw*              0660   system     system

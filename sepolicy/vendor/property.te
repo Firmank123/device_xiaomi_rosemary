@@ -1,1 +1,5 @@
 vendor_restricted_prop(vendor_fingerprint_prop);
+vendor_internal_prop(vendor_oem_btmac_prop);
+vendor_internal_prop(vendor_oem_imei_prop);
+vendor_internal_prop(vendor_oem_psno_prop);
+vendor_internal_prop(vendor_debug_appcontrol_name_prop);

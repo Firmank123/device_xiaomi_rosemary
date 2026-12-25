@@ -6,6 +6,7 @@ vendor.audio.spkcal.copy.inhal                          u:object_r:vendor_mtk_au
 # Camera
 vendor.camera.boost.en                                  u:object_r:vendor_mtk_camera_prop:s0 exact enum 0 1
 vendor.camera.sensor.                                   u:object_r:vendor_mtk_camera_prop:s0
+vendor.debug.appcontrol.name                            u:object_r:vendor_debug_appcontrol_name_prop:s0 exact
 vendor.debug.camera.enableMetaPending			u:object_r:vendor_mtk_camera_prop:s0
 vendor.debug.camera.enableMetaMerge			u:object_r:vendor_mtk_camera_prop:s0
 vendor.debug.tpi.                     			u:object_r:vendor_mtk_camera_prop:s0
@@ -16,6 +17,16 @@ persist.camera.module.                                  u:object_r:vendor_mtk_ca
 persist.vendor.fingerprint.                             u:object_r:vendor_fingerprint_prop:s0
 persist.vendor.sys.fp.                                  u:object_r:vendor_fingerprint_prop:s0
 vendor.fps_hal.                                         u:object_r:vendor_fingerprint_prop:s0
+vendor.sys.fp                                           u:object_r:vendor_fingerprint_prop:s0 exact
+
+# OEM
+persist.vendor.oem.btmac                                u:object_r:vendor_oem_btmac_prop:s0 exact
+ro.vendor.oem.btmac                                     u:object_r:vendor_oem_btmac_prop:s0 exact
+ro.vendor.oem.imei                                      u:object_r:vendor_oem_imei_prop:s0 exact
+ro.vendor.oem.imei1                                     u:object_r:vendor_oem_imei_prop:s0 exact
+ro.vendor.oem.imei2                                     u:object_r:vendor_oem_imei_prop:s0 exact
+ro.vendor.oem.psno                                      u:object_r:vendor_oem_psno_prop:s0 exact
+ro.vendor.oem.sno                                       u:object_r:vendor_oem_psno_prop:s0 exact
 
 # Thermal
 vendor.sys.thermal.     				u:object_r:vendor_thermal_engine_prop:s0
