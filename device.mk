@@ -297,10 +297,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
-# Mali r49p1 / AIDL MMS compatibility shims
+# Mali r49p1 / AIDL MMS / VDEC v3a compatibility shims
 PRODUCT_PACKAGES += \
     libgp49 \
-    libdpfw_mms_66
+    libdpfw_mms_66 \
+    libvcodecdrv_v3a
 
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true

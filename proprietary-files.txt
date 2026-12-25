@@ -1331,16 +1331,18 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
 
 # Media
-# Replaced for Linux 6.6 by gale 64-bit v3avpud-64b and libvcodec*_v3a stack committed
-# directly in vendor/xiaomi/rosemary (with libvcodecdrv_v3a.so patched to unlock
-# 4096x2176 HEVC/VP9 decode matching media_codecs_c2.xml):
-# vendor/bin/v3avpud-64b
-# vendor/etc/init/v3avpud-64b.rc
-# vendor/lib64/libvcodec_oal.so
-# vendor/lib64/libvcodec_utility_v3a.so
-# vendor/lib64/libvcodecdrv_header_stub.so
-# vendor/lib64/libvcodecdrv_v3a.so
-# vendor/lib64/libvpudv3a_vcodec.so
+# Replaced for Linux 6.6 by sea 32-bit v3avpud + libvpudv3a_vcodec +
+# libvcodec_utility_v3a + libvcodecdrv_sea (VENC) paired with stock MT6785 32-bit
+# libvcodecdrv_stock (VDEC, matching 32-bit Widevine L1 TAs) via the source-built
+# libvcodecdrv_v3a shim in device/xiaomi/rosemary/libshims/:
+# vendor/bin/v3avpud
+# vendor/etc/init/v3avpud.rc
+# vendor/lib/libvcodec_oal.so
+# vendor/lib/libvcodec_utility_v3a.so
+# vendor/lib/libvcodecdrv_header_stub.so
+# vendor/lib/libvcodecdrv_stock.so
+# vendor/lib/libvcodecdrv_sea.so
+# vendor/lib/libvpudv3a_vcodec.so
 # vendor/bin/vpud
 # vendor/etc/init/vpud.rc
 vendor/etc/mtk_platform_codecs_config.xml
@@ -1372,6 +1374,8 @@ vendor/lib/libvpu.so
 vendor/lib/libvpu5.so
 vendor/lib/libvpud_vcodec.so
 vendor/lib/mt6785/libmtk_drvb.so;SYMLINK=vendor/lib/libmtk_drvb.so
+vendor/lib/AVCSecureVdecCA.so
+vendor/lib/VP9SecureVdecCA.so
 vendor/lib64/AVCSecureVdecCA.so
 vendor/lib64/VP9SecureVdecCA.so
 vendor/lib64/libJpgEncPipe.so
@@ -1796,6 +1800,7 @@ vendor/lib64/libifcutils_mtk.so
 # TEE
 vendor/bin/teei_daemon
 vendor/etc/init/microtrust.rc
+vendor/lib/libTEECommon.so
 vendor/lib64/libTEECommon.so
 vendor/lib64/libimsg_log.so
 vendor/lib64/libteeclientjni.so

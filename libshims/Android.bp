@@ -27,3 +27,16 @@ cc_library_shared {
     compile_multilib: "both",
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libvcodecdrv_v3a",
+    srcs: ["libvcodecdrv_v3a.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    compile_multilib: "32",
+    vendor: true,
+}

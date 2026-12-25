@@ -64,11 +64,22 @@ struct ion_heap_data {
     uint32_t reserved2;
 };
 
+#define ION_HEAP_MULTIMEDIA_SEC_MASK (1u << 13)
+
+struct wv_fd_to_sec_handle_v1 {
+    int32_t share_fd;
+    uint32_t sec_handle;
+};
+
+#define WV_IOC_MAGIC 'W'
+#define WV_IOC_GET_SEC_HANDLE_V1 _IOR(WV_IOC_MAGIC, 1, struct wv_fd_to_sec_handle_v1)
+
 struct handle_entry {
     int refcnt;
     int fd;
     size_t size;
     int flags;
+    int is_sec;
     int mapped;
     int has_stat;
     uint64_t iova;
@@ -79,8 +90,22 @@ struct handle_entry {
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct handle_entry g_handles[MAX_HANDLES];
 static int g_cam_mem_fd = -1;
+static int g_wv_fd = -1;
 static int g_heap_fd_cached = -1;
 static int g_heap_fd_uncached = -1;
+static int g_heap_fd_svp = -1;
+
+static int open_wv_locked(void) {
+    if (g_wv_fd >= 0) return g_wv_fd;
+    int fd = open("/dev/drm_wv", O_RDWR | O_CLOEXEC);
+    if (fd < 0) fd = open("/dev/drm_wv", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+        LOGE("failed to open /dev/drm_wv: errno=%d", errno);
+        return -1;
+    }
+    g_wv_fd = fd;
+    return fd;
+}
 
 static int open_cam_mem_locked(void) {
     if (g_cam_mem_fd >= 0) return g_cam_mem_fd;
@@ -93,22 +118,31 @@ static int open_cam_mem_locked(void) {
     return fd;
 }
 
-static int alloc_dmabuf(size_t len, unsigned int flags, int *out_fd, size_t *out_len) {
+static int alloc_dmabuf(size_t len, unsigned int heap_mask, unsigned int flags,
+                        int *out_fd, size_t *out_len) {
     size_t aligned = (len + 0xfffu) & ~(size_t)0xfffu;
     if (aligned == 0) aligned = 4096;
 
+    int is_sec = (heap_mask & ION_HEAP_MULTIMEDIA_SEC_MASK) != 0;
     int is_cached = (flags & 1u) != 0;
     pthread_mutex_lock(&g_lock);
-    int *cache_slot = is_cached ? &g_heap_fd_cached : &g_heap_fd_uncached;
+    int *cache_slot = is_sec ? &g_heap_fd_svp
+                             : (is_cached ? &g_heap_fd_cached : &g_heap_fd_uncached);
     int heap_fd = *cache_slot;
     if (heap_fd < 0) {
-        const char *primary = is_cached ? "/dev/dma_heap/mtk_mm" : "/dev/dma_heap/mtk_mm-uncached";
-        heap_fd = open(primary, O_RDONLY | O_CLOEXEC);
-        if (heap_fd < 0) heap_fd = open("/dev/dma_heap/mtk_mm", O_RDONLY | O_CLOEXEC);
-        if (heap_fd < 0) heap_fd = open("/dev/dma_heap/system", O_RDONLY | O_CLOEXEC);
+        if (is_sec) {
+            heap_fd = open("/dev/dma_heap/mtk_svp_region-aligned", O_RDONLY | O_CLOEXEC);
+            if (heap_fd < 0)
+                heap_fd = open("/dev/dma_heap/mtk_svp_region", O_RDONLY | O_CLOEXEC);
+        } else {
+            const char *primary = is_cached ? "/dev/dma_heap/mtk_mm" : "/dev/dma_heap/mtk_mm-uncached";
+            heap_fd = open(primary, O_RDONLY | O_CLOEXEC);
+            if (heap_fd < 0) heap_fd = open("/dev/dma_heap/mtk_mm", O_RDONLY | O_CLOEXEC);
+            if (heap_fd < 0) heap_fd = open("/dev/dma_heap/system", O_RDONLY | O_CLOEXEC);
+        }
         if (heap_fd < 0) {
             pthread_mutex_unlock(&g_lock);
-            LOGE("failed to open dma_heap (flags=0x%x)", flags);
+            LOGE("failed to open dma_heap (heap_mask=0x%x flags=0x%x)", heap_mask, flags);
             return -ENODEV;
         }
         *cache_slot = heap_fd;
@@ -122,7 +156,8 @@ static int alloc_dmabuf(size_t len, unsigned int flags, int *out_fd, size_t *out
     data.heap_flags = 0;
 
     if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-        LOGE("DMA_HEAP_IOCTL_ALLOC failed len=%zu flags=0x%x", aligned, flags);
+        LOGE("DMA_HEAP_IOCTL_ALLOC failed len=%zu heap_mask=0x%x flags=0x%x errno=%d",
+             aligned, heap_mask, flags, errno);
         return -ENOMEM;
     }
     *out_fd = (int)data.fd;
@@ -160,30 +195,47 @@ int ion_shim_map_iova(int handle, uint64_t *out_pa, size_t *out_len) {
     }
     int fd = e->fd;
     size_t sz = e->size;
-    int cm_fd = open_cam_mem_locked();
+    int is_sec = e->is_sec;
+    int wv_fd = is_sec ? open_wv_locked() : -1;
+    int cm_fd = is_sec ? -1 : open_cam_mem_locked();
     pthread_mutex_unlock(&g_lock);
 
-    if (cm_fd < 0) return -ENODEV;
+    uint64_t resolved_pa = 0;
+    if (is_sec) {
+        if (wv_fd < 0) return -ENODEV;
+        struct wv_fd_to_sec_handle_v1 req;
+        memset(&req, 0, sizeof(req));
+        req.share_fd = fd;
+        if (ioctl(wv_fd, WV_IOC_GET_SEC_HANDLE_V1, &req) < 0 || req.sec_handle == 0) {
+            LOGE("WV_IOC_GET_SEC_HANDLE_V1 failed handle=%d fd=%d errno=%d sec=0x%x",
+                 handle, fd, errno, req.sec_handle);
+            return -EINVAL;
+        }
+        resolved_pa = (uint64_t)req.sec_handle;
+    } else {
+        if (cm_fd < 0) return -ENODEV;
 
-    struct cam_mem_ion_node node;
-    memset(&node, 0, sizeof(node));
-    node.mem_id = fd;
-    memcpy(node.username, "ion_shim", 9);
+        struct cam_mem_ion_node node;
+        memset(&node, 0, sizeof(node));
+        node.mem_id = fd;
+        memcpy(node.username, "ion_shim", 9);
 
-    if (ioctl(cm_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
-        LOGE("CAM_MEM_ION_MAP_PA failed handle=%d fd=%d", handle, fd);
-        return -EINVAL;
+        if (ioctl(cm_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
+            LOGE("CAM_MEM_ION_MAP_PA failed handle=%d fd=%d", handle, fd);
+            return -EINVAL;
+        }
+        resolved_pa = node.dma_pa;
     }
 
     pthread_mutex_lock(&g_lock);
     e = &g_handles[handle];
     if (e->refcnt > 0 && e->fd == fd) {
         e->mapped = 1;
-        e->iova = node.dma_pa;
+        e->iova = resolved_pa;
     }
     pthread_mutex_unlock(&g_lock);
 
-    if (out_pa) *out_pa = node.dma_pa;
+    if (out_pa) *out_pa = resolved_pa;
     if (out_len) *out_len = sz;
     return 0;
 }
@@ -195,6 +247,10 @@ int ion_shim_sync_handle(int handle, uint64_t sync_flags) {
     if (e->refcnt <= 0) {
         pthread_mutex_unlock(&g_lock);
         return -EINVAL;
+    }
+    if (e->is_sec) {
+        pthread_mutex_unlock(&g_lock);
+        return 0;
     }
     int fd = e->fd;
     pthread_mutex_unlock(&g_lock);
@@ -223,12 +279,13 @@ int ion_shim_is_using_modular_heaps(int fd) {
 
 int ion_shim_alloc(int fd, size_t len, size_t align, unsigned int heap_mask,
                    unsigned int flags, int *handle) {
-    (void)fd; (void)align; (void)heap_mask;
+    (void)fd; (void)align;
     if (!handle) return -EINVAL;
 
+    int is_sec = (heap_mask & ION_HEAP_MULTIMEDIA_SEC_MASK) != 0;
     int dmabuf_fd = -1;
     size_t aligned = 0;
-    int ret = alloc_dmabuf(len, flags, &dmabuf_fd, &aligned);
+    int ret = alloc_dmabuf(len, heap_mask, flags, &dmabuf_fd, &aligned);
     if (ret < 0) return ret;
 
     struct stat st;
@@ -241,6 +298,7 @@ int ion_shim_alloc(int fd, size_t len, size_t align, unsigned int heap_mask,
             g_handles[i].fd = dmabuf_fd;
             g_handles[i].size = aligned;
             g_handles[i].flags = (int)flags;
+            g_handles[i].is_sec = is_sec;
             g_handles[i].mapped = 0;
             g_handles[i].iova = 0;
             g_handles[i].has_stat = has_stat;
@@ -259,9 +317,9 @@ int ion_shim_alloc(int fd, size_t len, size_t align, unsigned int heap_mask,
 
 int ion_shim_alloc_fd(int fd, size_t len, size_t align, unsigned int heap_mask,
                       unsigned int flags, int *handle_fd) {
-    (void)fd; (void)align; (void)heap_mask;
+    (void)fd; (void)align;
     if (!handle_fd) return -EINVAL;
-    return alloc_dmabuf(len, flags, handle_fd, NULL);
+    return alloc_dmabuf(len, heap_mask, flags, handle_fd, NULL);
 }
 
 int ion_shim_free(int fd, int handle) {
@@ -270,6 +328,7 @@ int ion_shim_free(int fd, int handle) {
 
     int close_fd = -1;
     int was_mapped = 0;
+    int was_sec = 0;
     int cm_fd = -1;
 
     pthread_mutex_lock(&g_lock);
@@ -285,11 +344,12 @@ int ion_shim_free(int fd, int handle) {
     }
     close_fd = e->fd;
     was_mapped = e->mapped;
-    if (was_mapped) cm_fd = g_cam_mem_fd;
+    was_sec = e->is_sec;
+    if (was_mapped && !was_sec) cm_fd = g_cam_mem_fd;
     memset(e, 0, sizeof(*e));
     pthread_mutex_unlock(&g_lock);
 
-    if (was_mapped && cm_fd >= 0 && close_fd >= 0) {
+    if (was_mapped && !was_sec && cm_fd >= 0 && close_fd >= 0) {
         struct cam_mem_ion_node node;
         memset(&node, 0, sizeof(node));
         node.mem_id = close_fd;
