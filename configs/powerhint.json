@@ -112,9 +112,9 @@
       "Name": "GPUSchedPeriod",
       "Path": "/sys/devices/platform/soc/13040000.mali/js_scheduling_period",
       "Values": [
-        "100",
+        "50",
         "75",
-        "50"
+        "100"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -123,9 +123,10 @@
       "Name": "GPUDVFSInterval",
       "Path": "/sys/devices/platform/soc/13040000.mali/dvfs_period",
       "Values": [
-        "100",
-        "75",
-        "50"
+        "25",
+        "20",
+        "50",
+        "100"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -134,36 +135,48 @@
       "Name": "UclampFGMin",
       "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
-        "0",
-        "15",
+        "100",
         "30",
-        "100"
+        "15",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
       "Name": "UclampTAMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
-        "0",
+        "100",
+        "60",
         "30",
-        "100"
+        "25",
+        "15",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
       "Name": "GPUMinFreq",
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
-        "42",
-        "20",
+        "0",
         "10",
-        "0"
+        "20",
+        "28",
+        "32",
+        "36",
+        "42"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 6,
       "ResetOnInit": true
+    },
+    {
+      "Name": "PowerHALRenderingState",
+      "Path": "vendor.powerhal.rendering",
+      "Values": ["EXPENSIVE_RENDERING", ""],
+      "Type": "Property"
     },
     {
       "Name": "DoubleTapToWakeEnable",
@@ -172,38 +185,44 @@
         "1",
         "0"
       ]
-    },
-    {
-      "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
-      "Values": ["EXPENSIVE_RENDERING", ""],
-      "Type": "Property"
     }
   ],
   "Actions": [
     {
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1250,
-      "Value": "1866000"
+      "Duration": 500,
+      "Value": "1275000"
     },
     {
       "PowerHint": "DISPLAY_CHANGE",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1250,
-      "Value": "1860000"
+      "Duration": 500,
+      "Value": "1308000"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "UclampTAMin",
+      "Duration": 500,
+      "Value": "30"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
-      "Value": "1275000"
+      "Value": "774000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1169000"
+      "Value": "835000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "UclampTAMin",
+      "Duration": 0,
+      "Value": "25"
     },
     {
       "PowerHint": "INTERACTION",
@@ -213,26 +232,39 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "UclampTAMin",
+      "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "30"
+      "Value": "32"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Duration": 800,
+      "Value": "1419000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Duration": 800,
+      "Value": "1375000"
     },
     {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Type": "EndHint",
-      "Value": "INTERACTION"
+      "PowerHint": "LAUNCH",
+      "Node": "UclampTAMin",
+      "Duration": 800,
+      "Value": "60"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UclampFGMin",
+      "Duration": 800,
+      "Value": "15"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinFreq",
+      "Duration": 800,
+      "Value": "28"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -250,7 +282,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "50"
+      "Value": "20"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -259,10 +291,14 @@
       "Value": "20"
     },
     {
-      "PowerHint": "DOUBLE_TAP_TO_WAKE",
-      "Node": "DoubleTapToWakeEnable",
-      "Duration": 0,
-      "Value": "1"
+      "PowerHint": "GAME",
+      "Type": "EndHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "MaskHint",
+      "Value": "INTERACTION"
     },
     {
       "PowerHint": "GAME",
@@ -280,7 +316,7 @@
       "PowerHint": "GAME",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "50"
+      "Value": "20"
     },
     {
       "PowerHint": "GAME_LOADING",
@@ -387,14 +423,20 @@
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1866000"
+      "Duration": 800,
+      "Value": "1500000"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1860000"
+      "Duration": 800,
+      "Value": "1530000"
+    },
+    {
+      "PowerHint": "CAMERA_LAUNCH",
+      "Node": "UclampTAMin",
+      "Duration": 800,
+      "Value": "60"
     },
     {
       "PowerHint": "LOW_POWER",
@@ -415,6 +457,12 @@
       "PowerHint": "LOW_POWER",
       "Type": "MaskHint",
       "Value": "LAUNCH"
+    },
+    {
+      "PowerHint": "DOUBLE_TAP_TO_WAKE",
+      "Node": "DoubleTapToWakeEnable",
+      "Duration": 0,
+      "Value": "1"
     }
   ],
 "AdpfConfig": [
