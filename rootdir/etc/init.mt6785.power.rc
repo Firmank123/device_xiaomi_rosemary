@@ -27,15 +27,15 @@ on init
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
 
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 8000
     write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
     write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 10000
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 320
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
     # update cpus for cpuset cgroup
-    write /dev/cpuset/foreground/cpus 0-5
-    write /dev/cpuset/foreground_window/cpus 0-5
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/foreground_window/cpus 0-7
     write /dev/cpuset/background/cpus 0-1
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/restricted/cpus 0-3
@@ -100,7 +100,7 @@ on enable-low-power
     # foreground
     write /dev/cpuctl/foreground/cpu.uclamp.max max
     write /dev/cpuctl/foreground/cpu.uclamp.min 0
-    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
 
     # top-app
     write /dev/cpuctl/top-app/cpu.uclamp.max max
@@ -128,3 +128,12 @@ on enable-low-power
 
 on property:sys.boot_completed=1
     trigger enable-low-power
+
+service vendor.hwcomposer /vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+    override
+    class hal animation
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    onrestart restart surfaceflinger
+    task_profiles ProcessCapacityHigh HighPerformance

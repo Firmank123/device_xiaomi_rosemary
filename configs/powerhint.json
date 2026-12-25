@@ -135,39 +135,41 @@
       "Name": "UclampFGMin",
       "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
-        "0",
-        "15",
+        "100",
         "30",
-        "100"
+        "15",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
       "Name": "UclampTAMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
-        "0",
-        "15",
-        "25",
-        "30",
+        "100",
         "60",
-        "100"
+        "30",
+        "25",
+        "15",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
       "Name": "GPUMinFreq",
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
-        "42",
-        "36",
-        "20",
+        "0",
         "10",
-        "0"
+        "20",
+        "28",
+        "32",
+        "36",
+        "42"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 6,
       "ResetOnInit": true
     },
     {
@@ -215,6 +217,18 @@
       "Value": "25"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Node": "UclampFGMin",
+      "Duration": 0,
+      "Value": "15"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreq",
+      "Duration": 0,
+      "Value": "32"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 800,
@@ -231,6 +245,18 @@
       "Node": "UclampTAMin",
       "Duration": 800,
       "Value": "60"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UclampFGMin",
+      "Duration": 800,
+      "Value": "15"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinFreq",
+      "Duration": 800,
+      "Value": "28"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
