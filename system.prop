@@ -11,6 +11,7 @@ ro.bluetooth.wipower=false
 
 # Camera
 ro.camera.sound.forced=0
+ro.camera.relax_fixed_fps=true
 ro.mtk_cam_dualzoom_support=1
 ro.mtk_cam_stereo_camera_support=1
 
