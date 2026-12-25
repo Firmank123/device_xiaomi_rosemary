@@ -222,19 +222,56 @@ static const pfn_get_fb_t g_tramps[MAX_VDEC_CTX] = {
 
 /* --- VDEC API: all decoders route through native MT6785 libvcodecdrv_stock.so --- */
 
+#define VDEC_CAP_MAX_ENTRIES 128
+
 u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) {
     static u32 (*fn_stock)(u32, void *, void *);
     if (!fn_stock) fn_stock = resolve_stock("eVDecDrvQueryCapability");
     if (!fn_stock) return 1;
     u32 ret = fn_stock(a_eType, a_pvInParam, a_pvOutParam);
-    if (ret == 0 && a_eType == 1 && a_pvOutParam != NULL) {
-        /* Stock MT6785 VDEC_DRV_QUERY_VIDEO_FORMAT_T lacks u4MaxBitDepth at +0x20. */
-        uint32_t *w = (uint32_t *)a_pvOutParam;
-        uint32_t old_20 = w[8];
-        uint32_t old_24 = w[9];
-        w[8]  = 10;
-        w[9]  = old_20;
-        w[10] = old_24;
+    if (ret == 0 && a_pvOutParam != NULL) {
+        if (a_eType == 1) {
+            /* Stock MT6785 VDEC_DRV_QUERY_VIDEO_FORMAT_T lacks u4MaxBitDepth at +0x20. */
+            uint32_t *w = (uint32_t *)a_pvOutParam;
+            uint32_t old_20 = w[8];
+            uint32_t old_24 = w[9];
+            w[8]  = 10;
+            w[9]  = old_20;
+            w[10] = old_24;
+        } else if (a_eType == 5) {
+            /*
+             * Stock MT6785 mtk_video_fmt is 12 bytes (fourcc, type, num_planes)
+             * without the trailing reserved u32 expected by Linux 6.6 / v3a
+             * (16 bytes x 128 entries). Expand in-place from back to front.
+             */
+            uint32_t *w = (uint32_t *)a_pvOutParam;
+            for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
+                uint32_t fourcc     = w[i * 3 + 0];
+                uint32_t type       = w[i * 3 + 1];
+                uint32_t num_planes = w[i * 3 + 2];
+                w[i * 4 + 0] = fourcc;
+                w[i * 4 + 1] = type;
+                w[i * 4 + 2] = num_planes;
+                w[i * 4 + 3] = 0;
+            }
+        } else if (a_eType == 6) {
+            /*
+             * Stock MT6785 mtk_codec_framesizes is 36 bytes (fourcc, profile,
+             * level, stepwise[6]) without the reserved u32 at +0x0c expected by
+             * Linux 6.6 / v3a (40 bytes x 128 entries). Expand in-place from
+             * back to front so resolution limits and all codec profiles align.
+             */
+            uint32_t *w = (uint32_t *)a_pvOutParam;
+            for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
+                uint32_t tmp[9];
+                memcpy(tmp, &w[i * 9], sizeof(tmp));
+                w[i * 10 + 0] = tmp[0]; /* fourcc */
+                w[i * 10 + 1] = tmp[1]; /* profile */
+                w[i * 10 + 2] = tmp[2]; /* level */
+                w[i * 10 + 3] = 0;      /* reserved */
+                memcpy(&w[i * 10 + 4], &tmp[3], 6 * sizeof(uint32_t)); /* stepwise */
+            }
+        }
     }
     return ret;
 }
