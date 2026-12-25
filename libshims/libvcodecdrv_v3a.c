@@ -223,6 +223,12 @@ static const pfn_get_fb_t g_tramps[MAX_VDEC_CTX] = {
 /* --- VDEC API: all decoders route through native MT6785 libvcodecdrv_stock.so --- */
 
 #define VDEC_CAP_MAX_ENTRIES 128
+#define FOURCC_H265          0x35363248u /* 'H265' (Linux 4.19 stock VDEC) */
+#define FOURCC_HEVC          0x43564548u /* 'HEVC' (Linux 6.6 V4L2_PIX_FMT_HEVC) */
+
+static inline uint32_t remap_vdec_fourcc(uint32_t fourcc) {
+    return (fourcc == FOURCC_H265) ? FOURCC_HEVC : fourcc;
+}
 
 u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) {
     static u32 (*fn_stock)(u32, void *, void *);
@@ -242,11 +248,12 @@ u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) 
             /*
              * Stock MT6785 mtk_video_fmt is 12 bytes (fourcc, type, num_planes)
              * without the trailing reserved u32 expected by Linux 6.6 / v3a
-             * (16 bytes x 128 entries). Expand in-place from back to front.
+             * (16 bytes x 128 entries). Expand in-place from back to front and
+             * remap legacy 'H265' fourcc to V4L2_PIX_FMT_HEVC ('HEVC').
              */
             uint32_t *w = (uint32_t *)a_pvOutParam;
             for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
-                uint32_t fourcc     = w[i * 3 + 0];
+                uint32_t fourcc     = remap_vdec_fourcc(w[i * 3 + 0]);
                 uint32_t type       = w[i * 3 + 1];
                 uint32_t num_planes = w[i * 3 + 2];
                 w[i * 4 + 0] = fourcc;
@@ -259,13 +266,14 @@ u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) 
              * Stock MT6785 mtk_codec_framesizes is 36 bytes (fourcc, profile,
              * level, stepwise[6]) without the reserved u32 at +0x0c expected by
              * Linux 6.6 / v3a (40 bytes x 128 entries). Expand in-place from
-             * back to front so resolution limits and all codec profiles align.
+             * back to front and remap legacy 'H265' fourcc to 'HEVC' so HEVC
+             * profiles and resolution bounds register in C2MtkVdec.
              */
             uint32_t *w = (uint32_t *)a_pvOutParam;
             for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
                 uint32_t tmp[9];
                 memcpy(tmp, &w[i * 9], sizeof(tmp));
-                w[i * 10 + 0] = tmp[0]; /* fourcc */
+                w[i * 10 + 0] = remap_vdec_fourcc(tmp[0]); /* fourcc */
                 w[i * 10 + 1] = tmp[1]; /* profile */
                 w[i * 10 + 2] = tmp[2]; /* level */
                 w[i * 10 + 3] = 0;      /* reserved */
