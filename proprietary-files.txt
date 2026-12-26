@@ -1299,8 +1299,7 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
 
 # Media
-vendor/bin/vpud
-vendor/etc/init/vpud.rc
+vendor/lib/libvcodecdrv.so:vendor/lib/libvcodecdrv_stock.so;FIX_SONAME|4439f61e84a2135bb7e861f6a8454b2052ed2c17|f35980ceb14e789fdf4d3dc21ccd2e6c3d1ad68b
 vendor/etc/mtk_platform_codecs_config.xml
 vendor/lib/libHEVCdec_sa.ca7.android.so;DISABLE_CHECKELF
 vendor/lib/libJpgEncPipe.so
@@ -1319,7 +1318,6 @@ vendor/lib/libjpeg-alpha_vendor.so
 vendor/lib/libmp4enc_sa.ca7.so;DISABLE_CHECKELF
 vendor/lib/libmp4enc_xa.ca7.so;DISABLE_CHECKELF
 vendor/lib/libthha.so;DISABLE_CHECKELF
-vendor/lib/libvcodec_oal.so;DISABLE_CHECKELF
 vendor/lib/libvcodec_utility.so
 vendor/lib/libvcodecdrv.so
 vendor/lib/libvp8dec_sa.ca7.so;DISABLE_CHECKELF
@@ -1329,6 +1327,8 @@ vendor/lib/libvpu.so
 vendor/lib/libvpu5.so
 vendor/lib/libvpud_vcodec.so
 vendor/lib/mt6785/libmtk_drvb.so;SYMLINK=vendor/lib/libmtk_drvb.so
+vendor/lib/AVCSecureVdecCA.so
+vendor/lib/VP9SecureVdecCA.so
 vendor/lib64/AVCSecureVdecCA.so
 vendor/lib64/VP9SecureVdecCA.so
 vendor/lib64/libJpgEncPipe.so
@@ -1350,6 +1350,13 @@ vendor/lib64/libvideofilter_only.so
 vendor/lib64/libvpu.so
 vendor/lib64/libvpu5.so
 vendor/lib64/mt6785/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
+
+# Media - from sea OS2.0.212.0.VHZMIXM
+vendor/bin/v3avpud|0073c37dffff05df497fb5aab7ed2d23e43fe00f|2c85d3b7fde7f0870083444afb851ba2fbfec4f3
+vendor/etc/init/v3avpud.rc|d2491fc3d9ced134b8a79dac47c1ee50d04ad892
+vendor/lib/libvcodec_oal.so;DISABLE_CHECKELF|db95450ca8995bf243b397d4cbb81714fe92785a
+vendor/lib/libvcodecdrv_header_stub.so|c82b7596d02321c6dafa95421abcf7a6fc015e10|019ba43f54ee69d51bcedd748a2226f5afa0e466
+vendor/lib/libvpudv3a_vcodec.so|b874bbd1875133d8e2476bda482f5ab1b58c3280|f2b40e880f607b153cb653c396ecd98701c8ee74
 
 # Media (Codec2)
 system/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper-v33.so;FIX_SONAME
@@ -1747,6 +1754,7 @@ vendor/lib64/libifcutils_mtk.so
 # TEE
 vendor/bin/teei_daemon
 vendor/etc/init/microtrust.rc
+vendor/lib/libTEECommon.so
 vendor/lib64/libTEECommon.so
 vendor/lib64/libimsg_log.so
 vendor/lib64/libteeclientjni.so
