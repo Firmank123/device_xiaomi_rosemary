@@ -10,7 +10,9 @@
  *     shadow translation (sea 0x1e0 / rSecMemHandle@+0x88 / planes@+0xa0 <->
  *     stock 0x1d0 / rSecMemHandle@+0x84 / planes@+0x90) and u4MaxBitDepth=10
  *     insertion in eVDecDrvQueryCapability.
- *   - Forwards VENC calls to libvcodecdrv_sea.so.
+ *   - Routes all VENC calls to libvcodecdrv_stock.so (native MT6785 encoder)
+ *     and expands eVEncDrvQueryCapability case 11 (12->16 x 64) and case 12
+ *     (36->40 x 64) with legacy 'H265' -> 'HEVC' fourcc remapping.
  */
 
 #define _GNU_SOURCE
@@ -19,7 +21,10 @@
 #include <pthread.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/system_properties.h>
+#include <time.h>
 
 #define LOG_TAG "vcodecdrv_v3a_shim"
 #define LOGI(fmt, ...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, fmt, ##__VA_ARGS__)
@@ -59,17 +64,7 @@ struct vdec_ctx {
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct vdec_ctx g_ctx[MAX_VDEC_CTX];
 
-static void *g_sea_lib = NULL;
 static void *g_stock_lib = NULL;
-
-static void *ensure_sea(void) {
-    if (!g_sea_lib) {
-        g_sea_lib = dlopen("libvcodecdrv_sea.so", RTLD_NOW | RTLD_LOCAL);
-        if (!g_sea_lib)
-            LOGE("dlopen libvcodecdrv_sea.so failed: %s", dlerror());
-    }
-    return g_sea_lib;
-}
 
 static void *ensure_stock(void) {
     if (!g_stock_lib) {
@@ -78,14 +73,6 @@ static void *ensure_stock(void) {
             LOGE("dlopen libvcodecdrv_stock.so failed: %s", dlerror());
     }
     return g_stock_lib;
-}
-
-static void *resolve_sea(const char *name) {
-    void *lib = ensure_sea();
-    if (!lib) return NULL;
-    void *sym = dlsym(lib, name);
-    if (!sym) LOGE("sea dlsym(%s) failed: %s", name, dlerror());
-    return sym;
 }
 
 static void *resolve_stock(const char *name) {
@@ -226,8 +213,47 @@ static const pfn_get_fb_t g_tramps[MAX_VDEC_CTX] = {
 #define FOURCC_H265          0x35363248u /* 'H265' (Linux 4.19 stock VDEC) */
 #define FOURCC_HEVC          0x43564548u /* 'HEVC' (Linux 6.6 V4L2_PIX_FMT_HEVC) */
 
-static inline uint32_t remap_vdec_fourcc(uint32_t fourcc) {
+static inline uint32_t remap_fourcc(uint32_t fourcc) {
     return (fourcc == FOURCC_H265) ? FOURCC_HEVC : fourcc;
+}
+
+static void expand_cap_fmt_table(void *buf, int count) {
+    /*
+     * Stock MT6785 mtk_video_fmt is 12 bytes (fourcc, type, num_planes)
+     * without the trailing reserved u32 expected by Linux 6.6 / v3a
+     * (16 bytes). Expand in-place from back to front and remap legacy
+     * 'H265' fourcc to V4L2_PIX_FMT_HEVC ('HEVC').
+     */
+    uint32_t *w = (uint32_t *)buf;
+    for (int i = count - 1; i >= 0; i--) {
+        uint32_t fourcc     = remap_fourcc(w[i * 3 + 0]);
+        uint32_t type       = w[i * 3 + 1];
+        uint32_t num_planes = w[i * 3 + 2];
+        w[i * 4 + 0] = fourcc;
+        w[i * 4 + 1] = type;
+        w[i * 4 + 2] = num_planes;
+        w[i * 4 + 3] = 0;
+    }
+}
+
+static void expand_cap_framesize_table(void *buf, int count) {
+    /*
+     * Stock MT6785 mtk_codec_framesizes is 36 bytes (fourcc, profile,
+     * level, stepwise[6]) without the reserved u32 at +0x0c expected by
+     * Linux 6.6 / v3a (40 bytes). Expand in-place from back to front and
+     * remap legacy 'H265' fourcc to 'HEVC' so HEVC profiles and resolution
+     * bounds register in C2MtkVdec/C2MtkVenc.
+     */
+    uint32_t *w = (uint32_t *)buf;
+    for (int i = count - 1; i >= 0; i--) {
+        uint32_t tmp[9];
+        memcpy(tmp, &w[i * 9], sizeof(tmp));
+        w[i * 10 + 0] = remap_fourcc(tmp[0]); /* fourcc */
+        w[i * 10 + 1] = tmp[1];               /* profile */
+        w[i * 10 + 2] = tmp[2];               /* level */
+        w[i * 10 + 3] = 0;                    /* reserved */
+        memcpy(&w[i * 10 + 4], &tmp[3], 6 * sizeof(uint32_t)); /* stepwise */
+    }
 }
 
 u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) {
@@ -245,40 +271,9 @@ u32 eVDecDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) 
             w[9]  = old_20;
             w[10] = old_24;
         } else if (a_eType == 5) {
-            /*
-             * Stock MT6785 mtk_video_fmt is 12 bytes (fourcc, type, num_planes)
-             * without the trailing reserved u32 expected by Linux 6.6 / v3a
-             * (16 bytes x 128 entries). Expand in-place from back to front and
-             * remap legacy 'H265' fourcc to V4L2_PIX_FMT_HEVC ('HEVC').
-             */
-            uint32_t *w = (uint32_t *)a_pvOutParam;
-            for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
-                uint32_t fourcc     = remap_vdec_fourcc(w[i * 3 + 0]);
-                uint32_t type       = w[i * 3 + 1];
-                uint32_t num_planes = w[i * 3 + 2];
-                w[i * 4 + 0] = fourcc;
-                w[i * 4 + 1] = type;
-                w[i * 4 + 2] = num_planes;
-                w[i * 4 + 3] = 0;
-            }
+            expand_cap_fmt_table(a_pvOutParam, VDEC_CAP_MAX_ENTRIES);
         } else if (a_eType == 6) {
-            /*
-             * Stock MT6785 mtk_codec_framesizes is 36 bytes (fourcc, profile,
-             * level, stepwise[6]) without the reserved u32 at +0x0c expected by
-             * Linux 6.6 / v3a (40 bytes x 128 entries). Expand in-place from
-             * back to front and remap legacy 'H265' fourcc to 'HEVC' so HEVC
-             * profiles and resolution bounds register in C2MtkVdec.
-             */
-            uint32_t *w = (uint32_t *)a_pvOutParam;
-            for (int i = VDEC_CAP_MAX_ENTRIES - 1; i >= 0; i--) {
-                uint32_t tmp[9];
-                memcpy(tmp, &w[i * 9], sizeof(tmp));
-                w[i * 10 + 0] = remap_vdec_fourcc(tmp[0]); /* fourcc */
-                w[i * 10 + 1] = tmp[1]; /* profile */
-                w[i * 10 + 2] = tmp[2]; /* level */
-                w[i * 10 + 3] = 0;      /* reserved */
-                memcpy(&w[i * 10 + 4], &tmp[3], 6 * sizeof(uint32_t)); /* stepwise */
-            }
+            expand_cap_framesize_table(a_pvOutParam, VDEC_CAP_MAX_ENTRIES);
         }
     }
     return ret;
@@ -391,41 +386,72 @@ u32 eVDecDrvSetParam(uptr a_hVDec, u32 a_eType, void *a_pvInParam, void *a_pvOut
     return fn_stock(a_hVDec, a_eType, a_pvInParam, a_pvOutParam);
 }
 
-/* --- VENC API: forward to sea libvcodecdrv_sea.so --- */
+/* --- VENC API: route through native MT6785 libvcodecdrv_stock.so --- */
 
-#define FWD_SEA_2(name) \
+#define VENC_CAP_MAX_ENTRIES 64
+
+u32 eVEncDrvQueryCapability(u32 a_eType, void *a_pvInParam, void *a_pvOutParam) {
+    static u32 (*fn_stock)(u32, void *, void *);
+    if (!fn_stock) fn_stock = resolve_stock("eVEncDrvQueryCapability");
+    if (!fn_stock) return 1;
+    u32 ret = fn_stock(a_eType, a_pvInParam, a_pvOutParam);
+    if (ret == 0 && a_pvOutParam != NULL) {
+        if (a_eType == 11) {
+            /* Stock: 0x300 (12 x 64) -> Linux 6.6 / v3a: 0x400 (16 x 64). */
+            expand_cap_fmt_table(a_pvOutParam, VENC_CAP_MAX_ENTRIES);
+        } else if (a_eType == 12) {
+            /* Stock: 0x900 (36 x 64) -> Linux 6.6 / v3a: 0xa00 (40 x 64). */
+            expand_cap_framesize_table(a_pvOutParam, VENC_CAP_MAX_ENTRIES);
+        }
+    }
+    return ret;
+}
+
+#define FWD_STOCK_2(name) \
 u32 name(uptr a, uptr b) { \
     static u32 (*fn)(uptr, uptr); \
-    if (!fn) fn = resolve_sea(#name); \
+    if (!fn) fn = resolve_stock(#name); \
     return fn ? fn(a, b) : 1; \
 }
 
-#define FWD_SEA_3(name) \
-u32 name(uptr a, uptr b, uptr c) { \
-    static u32 (*fn)(uptr, uptr, uptr); \
-    if (!fn) fn = resolve_sea(#name); \
-    return fn ? fn(a, b, c) : 1; \
-}
-
-#define FWD_SEA_4(name) \
+#define FWD_STOCK_4(name) \
 u32 name(uptr a, uptr b, uptr c, uptr d) { \
     static u32 (*fn)(uptr, uptr, uptr, uptr); \
-    if (!fn) fn = resolve_sea(#name); \
+    if (!fn) fn = resolve_stock(#name); \
     return fn ? fn(a, b, c, d) : 1; \
 }
 
-#define FWD_SEA_5(name) \
+#define FWD_STOCK_5(name) \
 u32 name(uptr a, uptr b, uptr c, uptr d, uptr e) { \
     static u32 (*fn)(uptr, uptr, uptr, uptr, uptr); \
-    if (!fn) fn = resolve_sea(#name); \
+    if (!fn) fn = resolve_stock(#name); \
     return fn ? fn(a, b, c, d, e) : 1; \
 }
 
-FWD_SEA_3(eVEncDrvQueryCapability)
-FWD_SEA_2(eVEncDrvCreate)
-FWD_SEA_2(eVEncDrvRelease)
-FWD_SEA_2(eVEncDrvInit)
-FWD_SEA_2(eVEncDrvDeInit)
-FWD_SEA_5(eVEncDrvEncode)
-FWD_SEA_4(eVEncDrvGetParam)
-FWD_SEA_4(eVEncDrvSetParam)
+FWD_STOCK_2(eVEncDrvCreate)
+FWD_STOCK_2(eVEncDrvRelease)
+FWD_STOCK_2(eVEncDrvInit)
+FWD_STOCK_2(eVEncDrvDeInit)
+FWD_STOCK_5(eVEncDrvEncode)
+FWD_STOCK_4(eVEncDrvGetParam)
+FWD_STOCK_4(eVEncDrvSetParam)
+
+/*
+ * Compatibility exports for libvpudv3a_vcodec.so when paired with rosemary's
+ * stock MT6785 libvcodec_utility.so (which lacks these two helpers present
+ * in sea's libvcodec_utility_v3a.so).
+ */
+int eVideoGetPropertyNum(const char *key, int default_val) {
+    char value[PROP_VALUE_MAX] = {0};
+    if (!key || __system_property_get(key, value) <= 0)
+        return default_val;
+    char *end = NULL;
+    long v = strtol(value, &end, 0);
+    return (end != value) ? (int)v : default_val;
+}
+
+int64_t getTickCountMs(void) {
+    struct timespec ts = {0, 0};
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000LL + (int64_t)(ts.tv_nsec / 1000000L);
+}
