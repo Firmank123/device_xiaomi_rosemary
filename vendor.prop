@@ -200,6 +200,7 @@ persist.radio.multisim.config=dsds
 persist.vendor.radio.msimmode=dsds
 ro.vendor.radio.max.multisim=dsds
 telephony.active_modems.max_count=2
+ro.telephony.iwlan_operation_mode=AP-assisted
 persist.vendor.radio.fd.counter=150
 persist.vendor.radio.fd.off.counter=50
 persist.vendor.radio.fd.r8.counter=150
