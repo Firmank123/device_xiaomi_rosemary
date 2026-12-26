@@ -414,11 +414,18 @@ u32 name(uptr a, uptr b, uptr c, uptr d) { \
     return fn ? fn(a, b, c, d) : 1; \
 }
 
+#define FWD_SEA_5(name) \
+u32 name(uptr a, uptr b, uptr c, uptr d, uptr e) { \
+    static u32 (*fn)(uptr, uptr, uptr, uptr, uptr); \
+    if (!fn) fn = resolve_sea(#name); \
+    return fn ? fn(a, b, c, d, e) : 1; \
+}
+
 FWD_SEA_3(eVEncDrvQueryCapability)
 FWD_SEA_2(eVEncDrvCreate)
 FWD_SEA_2(eVEncDrvRelease)
 FWD_SEA_2(eVEncDrvInit)
 FWD_SEA_2(eVEncDrvDeInit)
-FWD_SEA_4(eVEncDrvEncode)
+FWD_SEA_5(eVEncDrvEncode)
 FWD_SEA_4(eVEncDrvGetParam)
 FWD_SEA_4(eVEncDrvSetParam)

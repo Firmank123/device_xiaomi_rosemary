@@ -323,6 +323,13 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libvpudv3a_vcodec.so',
     ): blob_fixup()
         .remove_needed('libion.so'),
+    'vendor/lib/libvcodecdrv_sea.so': blob_fixup()
+        # eVEncDrvQueryCapability(): always take the 3840x2176 / LEVEL_5_1
+        # branch instead of capping MT6785 encode resolution to 2560x1440.
+        .binary_regex_replace(
+            b'\x01\x2f\x15\xd1\x20\x78\x4f\xf4\xb4\x67',
+            b'\x01\x2f\x15\xe0\x20\x78\x4f\xf4\xb4\x67',
+        ),
     'vendor/lib64/libvcodecdrv_v3a.so': blob_fixup()
         # Vdec_Drv_H265_open(): allow 10-bit HEVC decode on MT6785 instead of
         # rejecting with "This HW not support 10bit" (-88).
