@@ -1502,6 +1502,7 @@ vendor/bin/gsm0710muxd
 vendor/bin/hw/mtkfusionrild
 vendor/bin/meta_tst
 vendor/bin/mnld
+vendor/bin/muxreport
 vendor/bin/xcap
 vendor/etc/apdb/APDB_MT6785_S01__W2332
 vendor/etc/apdb/APDB_MT6785_S01__W2332_ENUM
