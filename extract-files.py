@@ -378,6 +378,24 @@ blob_fixups: blob_fixups_user_type = {
             b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\x58\x0d\x00\x94\xf4\x03\x00\x2a',
             b'\x01\x02\xb8\x72\xf8\xdb\x00\xa9\xe0\x03\x1f\x2a\xf4\x03\x00\x2a',
         ),
+    'vendor/bin/hw/android.hardware.media.c2-mediatek': blob_fixup()
+        # Load libion_mtk.so before libcodec2_vndk.so so static libion_legacy
+        # exports in libcodec2_vndk.so cannot preempt ion_* in C2/dpframework.
+        .add_needed('libion_mtk.so'),
+    (
+        'vendor/lib/AVCSecureVdecCA.so',
+        'vendor/lib/VP9SecureVdecCA.so',
+        'vendor/lib/libvcodecdrv_header_stub.so',
+    ): blob_fixup()
+        .remove_needed('libion.so'),
+    (
+        'vendor/bin/v3avpud',
+        'vendor/lib/libvpudv3a_vcodec.so',
+    ): blob_fixup()
+        .remove_needed('libion.so')
+        .replace_needed('libvcodec_utility_v3a.so', 'libvcodec_utility.so'),
+    'vendor/lib/libvcodecdrv_stock.so': blob_fixup()
+        .remove_needed('libion_mtk.so'),
     'vendor/lib64/mt6785/libdpframework.so': blob_fixup()
         .remove_needed('libion.so')
         .call(blob_fixup_dpframework_pq_stubs),

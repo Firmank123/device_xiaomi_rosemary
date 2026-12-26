@@ -1375,7 +1375,7 @@ vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
 vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v31.so;FIX_SONAME
 
 # Media (Codec2) - from gale OS2.0.209.0.VGPMIXM
-vendor/bin/hw/android.hardware.media.c2-mediatek|bd6fc4f9113d1bcd1a3f346a4af949f50c5bdefc
+vendor/bin/hw/android.hardware.media.c2-mediatek|bd6fc4f9113d1bcd1a3f346a4af949f50c5bdefc|34126223ea2a730f52b96dc63d2f676047decd28
 vendor/etc/init/android.hardware.media.c2-mediatek.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a
 vendor/etc/vintf/manifest/manifest_media_c2_default.xml|949caf76ef5a13b32f0bc4c5b8aebadb08215ca3
 vendor/lib64/libcodec2_fsr.so|d3d039a0e897b9718bcbd302f85ad630bfbf8d18
