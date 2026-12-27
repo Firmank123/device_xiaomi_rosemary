@@ -81,7 +81,7 @@ on property:vendor.camera.boost.en=1
     write /sys/class/thermal/thermal_message/sconfig 12
 
 on property:vendor.camera.boost.en=0
-    write /sys/class/thermal/thermal_message/sconfig ${sys.rosemary.thermal.profile:-17}
+    write /sys/class/thermal/thermal_message/sconfig ${sys.rosemary.thermal.profile:-0}
 
 on property:sys.rosemary.thermal.profile=* && property:vendor.camera.boost.en=0
     write /sys/class/thermal/thermal_message/sconfig ${sys.rosemary.thermal.profile}
