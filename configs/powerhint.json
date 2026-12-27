@@ -280,7 +280,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "36"
+      "Value": "20"
     },
     {
       "PowerHint": "GAME",
