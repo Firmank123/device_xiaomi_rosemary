@@ -223,6 +223,26 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libutils.so', 'libutils-v32.so'),
     ('vendor/lib64/libaalservice.so', 'vendor/lib64/libcam.utils.sensorprovider.so', 'vendor/lib64/librgbwlightsensor.so'): blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
+    'vendor/etc/init/networksetting.rc': blob_fixup()
+        .regex_replace(
+            r'\n    # Change AOSP default tcp congestion control from cubic to bic\.\n'
+            r'    write /proc/sys/net/ipv4/tcp_congestion_control bic\n',
+            '\n',
+        )
+        .regex_replace(
+            r'\n    # turn off hybrid slow start algorithm\n'
+            r'    write /sys/module/tcp_cubic/parameters/hystart 0\n'
+            r'\n    # Change the slow start threshold from 0 to 1400\n'
+            r'    write /sys/module/tcp_cubic/parameters/initial_ssthresh 1400\n',
+            '\n',
+        )
+        .regex_replace(
+            r'\n    # When ftp is active mode, if nf_conntrack_helper is default value--0,\n'
+            r'    # ftp download/upload session will fail with usb tethering, because ftp\n'
+            r'    # response msg doesnot change ip to 192\.168\.42\.xx manually\n'
+            r'    write /proc/sys/net/netfilter/nf_conntrack_helper 1\n',
+            '\n',
+        ),
     'vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml': blob_fixup()
         .regex_replace('1.1', '1.2'),
     'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so': blob_fixup()
