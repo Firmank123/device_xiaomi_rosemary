@@ -89,6 +89,7 @@ struct handle_entry {
 
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct handle_entry g_handles[MAX_HANDLES];
+static int g_high_water = 0;
 static int g_cam_mem_fd = -1;
 static int g_wv_fd = -1;
 static int g_heap_fd_cached = -1;
@@ -304,6 +305,7 @@ int ion_shim_alloc(int fd, size_t len, size_t align, unsigned int heap_mask,
             g_handles[i].has_stat = has_stat;
             g_handles[i].dev = has_stat ? st.st_dev : 0;
             g_handles[i].ino = has_stat ? st.st_ino : 0;
+            if (i > g_high_water) g_high_water = i;
             *handle = i;
             pthread_mutex_unlock(&g_lock);
             return 0;
@@ -347,6 +349,11 @@ int ion_shim_free(int fd, int handle) {
     was_sec = e->is_sec;
     if (was_mapped && !was_sec) cm_fd = g_cam_mem_fd;
     memset(e, 0, sizeof(*e));
+    if (handle == g_high_water) {
+        while (g_high_water > 0 && g_handles[g_high_water].refcnt == 0) {
+            g_high_water--;
+        }
+    }
     pthread_mutex_unlock(&g_lock);
 
     if (was_mapped && !was_sec && cm_fd >= 0 && close_fd >= 0) {
@@ -387,7 +394,7 @@ int ion_shim_import(int fd, int share_fd, int *handle) {
 
     if (has_stat) {
         pthread_mutex_lock(&g_lock);
-        for (int i = 1; i < MAX_HANDLES; i++) {
+        for (int i = 1; i <= g_high_water; i++) {
             struct handle_entry *e = &g_handles[i];
             if (e->refcnt > 0 && e->has_stat &&
                 e->dev == st.st_dev && e->ino == st.st_ino) {
@@ -413,7 +420,7 @@ int ion_shim_import(int fd, int share_fd, int *handle) {
     pthread_mutex_lock(&g_lock);
     if (has_stat) {
         /* Re-check after reacquiring lock to avoid duplicate slots under race. */
-        for (int i = 1; i < MAX_HANDLES; i++) {
+        for (int i = 1; i <= g_high_water; i++) {
             struct handle_entry *e = &g_handles[i];
             if (e->refcnt > 0 && e->has_stat &&
                 e->dev == st.st_dev && e->ino == st.st_ino) {
@@ -436,6 +443,7 @@ int ion_shim_import(int fd, int share_fd, int *handle) {
             g_handles[i].has_stat = has_stat;
             g_handles[i].dev = has_stat ? st.st_dev : 0;
             g_handles[i].ino = has_stat ? st.st_ino : 0;
+            if (i > g_high_water) g_high_water = i;
             *handle = i;
             pthread_mutex_unlock(&g_lock);
             return 0;
