@@ -4,7 +4,7 @@
       "Name": "CPU",
       "Type": "CPU",
       "ZoneName": "mtktscpu",
-      "HotThreshold": [65, 72, 80, 85, 90, 100, 117],
+      "HotThreshold": [72, 80, 86, 90, 95, 102, 117],
       "HotHysteresis": [0, 3, 3, 3, 3, 3, 3],
       "SendCallback": true,
       "PollingDelay": 5000,
@@ -16,7 +16,7 @@
       "Name": "GPU",
       "Type": "GPU",
       "ZoneName": "mtktscpu",
-      "HotThreshold": [65, 72, 80, 85, 90, 100, 117],
+      "HotThreshold": [72, 80, 86, 90, 95, 102, 117],
       "HotHysteresis": [0, 3, 3, 3, 3, 3, 3],
       "SendCallback": true,
       "PollingDelay": 5000,
@@ -58,7 +58,7 @@
       "Name": "NPU",
       "Type": "NPU",
       "ZoneName": "mtktscpu",
-      "HotThreshold": [65, 72, 80, 85, 90, 100, 117],
+      "HotThreshold": [72, 80, 86, 90, 95, 102, 117],
       "HotHysteresis": [0, 3, 3, 3, 3, 3, 3],
       "VrThreshold": "NaN",
       "Multiplier": 0.001
@@ -200,154 +200,6 @@
     {
       "Name": "mtktswmt-pa2",
       "Type": "COMPONENT"
-    },
-    {
-      "Name": "cpu_adaptive_0",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu_adaptive_1",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu_adaptive_2",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu00",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu01",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu02",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu03",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu04",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu05",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu06",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu07",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu08",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu09",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu10",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu11",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu12",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu13",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu14",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu15",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu16",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu17",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu18",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu19",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu20",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu21",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu22",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu23",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu24",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu25",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu26",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu27",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu28",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu29",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu30",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu31",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu32",
-      "Type": "CPU"
-    },
-    {
-      "Name": "cpu33",
-      "Type": "CPU"
     },
     {
       "Name": "mtktscpu-sysrst",
