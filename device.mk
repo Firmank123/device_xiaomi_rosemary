@@ -94,7 +94,7 @@ PRODUCT_PACKAGES += \
 # Cgroup
 PRODUCT_COPY_FILES += \
     system/core/libprocessgroup/profiles/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
-    system/core/libprocessgroup/profiles/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 # Device-specific settings
 PRODUCT_PACKAGES += \
@@ -216,6 +216,15 @@ BOARD_SHIPPING_API_LEVEL := 30
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
+# Dexpreopt
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    NexusLauncherRelease \
+    Settings
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
+
+# RIL
+ENABLE_VENDOR_RIL_SERVICE := true
+
 # Overlays
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 
@@ -303,8 +312,7 @@ PRODUCT_PACKAGES += \
     libdpfw_mms_66 \
     libvcodecdrv_v3a
 
-# RIL
-ENABLE_VENDOR_RIL_SERVICE := true
+# RIL (ENABLE_VENDOR_RIL_SERVICE set above mssi.mk)
 
 # Rootdir
 PRODUCT_PACKAGES += \
