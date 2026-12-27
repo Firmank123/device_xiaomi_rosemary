@@ -17,8 +17,6 @@ ro.mtk_cam_stereo_camera_support=1
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
-dalvik.vm.minidebuginfo=false
-dalvik.vm.dex2oat-minidebuginfo=false
 
 # Doze
 persist.device_config.device_idle.inactive_to=900000

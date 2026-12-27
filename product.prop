@@ -1,3 +1,7 @@
+# Dalvik
+dalvik.vm.minidebuginfo=false
+dalvik.vm.dex2oat-minidebuginfo=false
+
 # FM Radio
 ro.fm.chip=0x6631
 ro.fm.band=1
