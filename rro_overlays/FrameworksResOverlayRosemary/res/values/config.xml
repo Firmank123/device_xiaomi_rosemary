@@ -390,6 +390,19 @@
          (lower-end devices may want to disable) -->
     <bool name="config_deviceSupportsHighPerfTransitions">false</bool>
 
+    <!-- Default files to pin via Pinner Service -->
+    <string-array translatable="false" name="config_defaultPinnerServiceFiles">
+        <item>/system/bin/surfaceflinger</item>
+        <item>/system/lib64/libhwui.so</item>
+    </string-array>
+
+    <!-- Bytes that the PinnerService will pin for Home app (60 MB) -->
+    <integer name="config_pinnerHomePinBytes">62914560</integer>
+
+    <!-- Trim Camera and Assistant pin budgets for 4GB RAM headroom -->
+    <integer name="config_pinnerCameraPinBytes">41943040</integer>
+    <integer name="config_pinnerAssistantPinBytes">0</integer>
+
      <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
      <integer-array name="config_availableColorModes">
           <item>0</item> <!-- COLOR_MODE_NATURAL   -->
