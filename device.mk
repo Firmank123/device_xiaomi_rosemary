@@ -216,6 +216,15 @@ BOARD_SHIPPING_API_LEVEL := 30
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
+# Dexpreopt
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    NexusLauncherRelease \
+    Settings
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
+
+# RIL
+ENABLE_VENDOR_RIL_SERVICE := true
+
 # Overlays
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 
@@ -297,8 +306,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
-# RIL
-ENABLE_VENDOR_RIL_SERVICE := true
+# RIL (ENABLE_VENDOR_RIL_SERVICE set above mssi.mk)
 
 # Rootdir
 PRODUCT_PACKAGES += \
