@@ -60,8 +60,8 @@ on charger
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg
-    write /sys/devices/platform/battery_meter/FG_daemon_log_level 7
-    write /sys/bus/platform/devices/battery/FG_daemon_log_level 7
+    write /sys/devices/platform/battery_meter/FG_daemon_log_level 3
+    write /sys/bus/platform/devices/battery/FG_daemon_log_level 3
     # Permissions for System Server and daemons.
     chown system system /sys/power/autosleep
     chown system system /sys/power/state
@@ -72,7 +72,6 @@ on charger
     chmod 0660 /sys/power/wake_lock
     chmod 0660 /sys/power/wake_unlock
     chmod 0660 /sys/power/wakeup_count
-    write /sys/power/pm_async 0
     write /sys/power/pm_freeze_timeout 2000
     start fuelgauged
     start fuelgauged_nvram
@@ -657,7 +656,6 @@ on post-fs-data
     #Thermal
     mkdir /data/vendor/.tp/ 0775 system system
     # power manager
-    write /sys/power/pm_async 0
     write /sys/power/pm_freeze_timeout 2000
 
     # RTC
@@ -687,7 +685,7 @@ on early-boot
 on boot
     write /proc/bootprof "INIT:boot"
 
-    write /proc/sys/vm/dirty_writeback_centisecs 300
+    write /proc/sys/vm/dirty_writeback_centisecs 1500
     chmod 0660 /sys/power/autosleep
 
     chmod 0664 /sys/class/leds/lcd-backlight/brightness
