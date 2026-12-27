@@ -48,7 +48,8 @@ on enable-low-power
 
     # Runtime FS tuning
     # we should adjust the setting upon boot_complete for runtime performance
-    write /sys/block/mmcblk0/queue/iostats 1
+    write /sys/block/mmcblk0/queue/iostats 0
+    write /sys/block/mmcblk0/queue/scheduler mq-deadline
     write /sys/block/mmcblk0/queue/read_ahead_kb 512
     write /sys/block/mmcblk0/queue/nr_requests 128
     write /sys/block/sda/queue/scheduler none
@@ -113,7 +114,7 @@ on enable-low-power
 
     # nnapi-hal
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 75
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 50
     write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
 
     # camera-daemon
