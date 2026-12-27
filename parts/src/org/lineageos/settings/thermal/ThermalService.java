@@ -64,7 +64,10 @@ public class ThermalService extends Service {
 
     private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
             (prefs, key) -> {
-                if (ThermalUtils.THERMAL_CONTROL.equals(key)) updateThermalProfile();
+                if (ThermalUtils.THERMAL_CONTROL.equals(key)) {
+                    updateTaskListenerRegistration();
+                    updateThermalProfile();
+                }
             };
 
     @Override
@@ -79,13 +82,27 @@ public class ThermalService extends Service {
         IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         registerReceiver(mScreenReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        try {
-            mActivityTaskManager.registerTaskStackListener(mTaskListener);
-            mTaskListenerRegistered = true;
-        } catch (RemoteException | SecurityException e) {
-            Log.w(TAG, "Cannot register task listener", e);
-        }
+        updateTaskListenerRegistration();
         updateThermalProfile();
+    }
+
+    private void updateTaskListenerRegistration() {
+        boolean needed = mThermalUtils.hasConfiguredPackages();
+        if (needed && !mTaskListenerRegistered) {
+            try {
+                mActivityTaskManager.registerTaskStackListener(mTaskListener);
+                mTaskListenerRegistered = true;
+            } catch (RemoteException | SecurityException e) {
+                Log.w(TAG, "Cannot register task listener", e);
+            }
+        } else if (!needed && mTaskListenerRegistered) {
+            try {
+                mActivityTaskManager.unregisterTaskStackListener(mTaskListener);
+            } catch (RemoteException e) {
+                Log.w(TAG, "Cannot unregister task listener", e);
+            }
+            mTaskListenerRegistered = false;
+        }
     }
 
     @Override
@@ -103,6 +120,13 @@ public class ThermalService extends Service {
         mWorker.execute(() -> {
             int state = ThermalUtils.STATE_DEFAULT;
             try {
+                if (!mThermalUtils.hasConfiguredPackages()) {
+                    if (!mDestroyed && mLastWrittenState != ThermalUtils.STATE_DEFAULT) {
+                        ThermalUtils.applyThermalProfile(ThermalUtils.STATE_DEFAULT);
+                        mLastWrittenState = ThermalUtils.STATE_DEFAULT;
+                    }
+                    return;
+                }
                 if (mPowerManager.isInteractive()) {
                     ActivityTaskManager.RootTaskInfo task =
                             mActivityTaskManager.getFocusedRootTaskInfo();

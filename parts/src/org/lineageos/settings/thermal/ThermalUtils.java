@@ -90,8 +90,7 @@ public final class ThermalUtils {
         mSharedPrefs.edit().putString(THERMAL_CONTROL, updated.toString()).apply();
     }
 
-    protected synchronized int getStateForPackage(String packageName) {
-        if (packageName == null) return STATE_DEFAULT;
+    private synchronized void refreshCacheLocked() {
         String value = mSharedPrefs.getString(THERMAL_CONTROL, "");
         if (!value.equals(mCachedValue)) {
             String[] profiles = value.split(":");
@@ -104,6 +103,16 @@ public final class ThermalUtils {
             mPackageStates = states;
             mCachedValue = value;
         }
+    }
+
+    protected synchronized boolean hasConfiguredPackages() {
+        refreshCacheLocked();
+        return !mPackageStates.isEmpty();
+    }
+
+    protected synchronized int getStateForPackage(String packageName) {
+        if (packageName == null) return STATE_DEFAULT;
+        refreshCacheLocked();
         return mPackageStates.getOrDefault(packageName, STATE_DEFAULT);
     }
 
