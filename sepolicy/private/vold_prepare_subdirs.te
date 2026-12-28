@@ -1,0 +1,2 @@
+# Allow vold_prepare_subdirs to relabel existing profcollectd CE dirs on dirty upgrades
+allow vold_prepare_subdirs profcollectd_data_file:dir relabelfrom;
