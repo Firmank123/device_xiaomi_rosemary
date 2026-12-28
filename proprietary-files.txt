@@ -1389,6 +1389,9 @@ vendor/lib64/libcodec2_vpp_rs_plugin.so|52c6cf54372b3b2f3767de15f73acf24b4c19dfa
 vendor/lib64/libformatter-mtk.so|9e714d751ab682792b638e1538043fec9906aee5
 vendor/lib64/libvcodec_oal.so|2adc4a6880b98b9a7ebd1cc26523ba4506d235bb
 
+# Fuelgauge - from sea OS2.0.212.0.VHZMIXM
+vendor/lib/libfgauge_gm30.so|faa0d11bf00bbae03c746854dee11eb7c15bcc4b
+
 # NVRAM
 vendor/bin/fuelgauged
 vendor/bin/fuelgauged_nvram
@@ -1401,7 +1404,6 @@ vendor/etc/init/nvram_daemon.rc
 vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
 vendor/lib/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
 vendor/lib/libcustom_nvram.so
-vendor/lib/libfgauge_gm30.so
 vendor/lib/libfile_op.so
 vendor/lib/libnvram.so
 vendor/lib/libnvram_sec.so
