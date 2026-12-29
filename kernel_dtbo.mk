@@ -15,5 +15,5 @@ $(BOARD_PREBUILT_DTBOIMAGE): $(DTC) $(MKDTBOIMG) $(DTBO_OUT) $(ALL_KERNEL_DEFCON
 	$(call make-kernel-config,$(DTBO_OUT),$(ALL_KERNEL_DEFCONFIG_SRCS))
 	$(call make-dtbo-target,dtstree=$(MTK_DTSTREE) mediatek/rosemary.dtbo)
 	mkdir -p $(dir $@)
-	$(MKDTBOIMG) create $@ --page_size=$(BOARD_KERNEL_PAGESIZE) --id=0 $(DTBO_OUT)/$(MTK_DTSTREE)/mediatek/rosemary.dtbo
+	$(MKDTBOIMG) create $@ --page_size=2048 --id=0 $(DTBO_OUT)/$(MTK_DTSTREE)/mediatek/rosemary.dtbo
 	$(hide) touch -c $(DTBO_OUT)

@@ -312,7 +312,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     chipinfo \
     fstab.mt6785 \
-    fstab.mt6785.ramdisk \
+    fstab.mt6785.vendor_ramdisk \
     init.connectivity.rc \
     init.modem.rc \
     init.mt6785.rc \
