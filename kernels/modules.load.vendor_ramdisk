@@ -6,6 +6,8 @@ aee_hangdet.ko
 log_store.ko
 nvmem_mtk-devinfo.ko
 mtk_wdt.ko
+reboot-mode.ko
+syscon-reboot-mode.ko
 irq-dbg.ko
 pinctrl-mtk-v2.ko
 pinctrl-mt6785.ko
