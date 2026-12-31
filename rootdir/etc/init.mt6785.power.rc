@@ -20,17 +20,6 @@ on init
     write /sys/block/sdc/queue/iostats 0
     write /sys/block/sdc/queue/nr_requests 256
 
-    # Configure governor settings for little cluster
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "sugov_ext"
-
-    # Configure governor settings for big cluster
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
-
-    # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 8000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 10000
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
     # update cpus for cpuset cgroup
@@ -43,6 +32,18 @@ on init
     write /dev/cpuset/top-app/cpus 0-7
 
 on enable-low-power
+    # Configure governor settings for little cluster
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "sugov_ext"
+
+    # Configure governor settings for big cluster
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
+
+    # Configure scheduler up/down_rate_limit_us
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 8000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 10000
+
     # Enable UFS powersaving
     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 1
 
