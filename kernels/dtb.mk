@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-MTK_DTSTREE := kernel_device_modules-6.6/arch/$(KERNEL_ARCH)/boot/dts
+MTK_DTSTREE := ../mt6785-modules/arch/$(KERNEL_ARCH)/boot/dts
 
 $(DTB_OUT):
 	mkdir -p $(DTB_OUT)
