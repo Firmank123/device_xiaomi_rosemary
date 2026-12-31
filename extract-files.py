@@ -330,6 +330,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmtkcam.featurepipe.streaming.so',
     ): blob_fixup()
         .replace_needed('libion.so', 'libion_mtk.so'),
+    'vendor/etc/mtk_platform_codecs_config.xml': blob_fixup()
+        .regex_replace(
+            r'canSwapWidthHeight="true" />',
+            'canSwapWidthHeight="true"\n               reencodeSupported="false" />',
+        ),
     'vendor/lib64/libcodec2_mtk_c2store.so': blob_fixup()
         .remove_needed('libion.so'),
     (
