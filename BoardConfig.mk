@@ -16,10 +16,12 @@ AB_OTA_PARTITIONS := \
     boot \
     dtbo \
     system \
+    system_dlkm \
     system_ext \
     product \
     vendor \
     vendor_boot \
+    vendor_dlkm \
     vbmeta \
     vbmeta_system \
     vbmeta_vendor
@@ -80,6 +82,7 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
 
 # Display
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x2000U
@@ -96,14 +99,47 @@ ODM_MANIFEST_NFC_FILES := $(DEVICE_PATH)/manifest_nfc.xml
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6785-6.6
-TARGET_KERNEL_CONFIG := rosemary_66_defconfig
+TARGET_KERNEL_KCONFIG_EXT_PREFIX := kernel/xiaomi/mt6785-modules
+
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig
+
+TARGET_KERNEL_CONFIG_EXT := \
+    kernel/xiaomi/mt6785-modules/kernel/configs/rosemary.config \
+    kernel/xiaomi/mt6785-modules/kernel/configs/sign.config
+
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    KCONFIG_EXT_PREFIX=kernel_device_modules-6.6/ \
-    DEVICE_MODULES_REL_DIR=kernel_device_modules-6.6
+    TOP=$(abspath .) \
+    KERNEL_SRC=$(abspath $(TARGET_KERNEL_SOURCE)) \
+    DEVICE_MODULES_REL_DIR=../mt6785-modules \
+    DEVICE_MODULES_PATH=$(abspath kernel/xiaomi/mt6785-modules) \
+    DEVCIE_MODULES_INCLUDE=-I$(abspath kernel/xiaomi/mt6785-modules)/include \
+    TARGET_BUILD_VARIANT=user
+
+# External kernel modules (ordered by Module.symvers dependencies)
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi
+TARGET_KERNEL_EXT_MODULES := \
+    mt6785-modules:kbuild \
+    mt6785-mediatek_modules/connectivity/common \
+    mt6785-mediatek_modules/connectivity/wlan/adaptor/build/connac1x \
+    mt6785-mediatek_modules/connectivity/wlan/core/gen4m/build/connac1x/6785 \
+    mt6785-mediatek_modules/connectivity/bt/mt66xx/wmt \
+    mt6785-mediatek_modules/connectivity/gps/gps_stp \
+    mt6785-mediatek_modules/connectivity/fmradio
+
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
-BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/kernel_dtb.mk
-BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/kernel_dtbo.mk
+BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/kernels/dtb.mk
+BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/kernels/dtbo.mk
+
+# Kernel modules
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.system))
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.vendor))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.vendor_ramdisk))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/kernels/modules.load.recovery))
+
+SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := rosemary,rosemary_p,secret,secretr,maltose
@@ -119,24 +155,33 @@ BOARD_SUPER_PARTITION_SIZE := 9126805504           # 8912896   * 1024 (sdc60)
 BOARD_SUPER_PARTITION_GROUPS := main
 BOARD_MAIN_SIZE := 9122611200
 
+BOARD_USES_SYSTEM_DLKMIMAGE := true
+BOARD_USES_VENDOR_DLKMIMAGE := true
+
 BOARD_MAIN_PARTITION_LIST := \
     system \
+    system_dlkm \
     system_ext \
     product \
-    vendor
+    vendor \
+    vendor_dlkm
 
 # Reserve space for gapps install
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_EROFS_COMPRESSOR := lz4hc
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 
 TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 
 BOARD_USES_METADATA_PARTITION := true
@@ -179,13 +224,13 @@ BOARD_AVB_VENDOR_BOOT_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX := 1
 BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION := 4
 
-BOARD_AVB_VBMETA_SYSTEM := product system system_ext
+BOARD_AVB_VBMETA_SYSTEM := product system system_dlkm system_ext
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 1
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
-BOARD_AVB_VBMETA_VENDOR := vendor
+BOARD_AVB_VBMETA_VENDOR := vendor vendor_dlkm
 BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := 1

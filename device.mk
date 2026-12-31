@@ -314,6 +314,9 @@ PRODUCT_PACKAGES += \
     fstab.mt6785 \
     fstab.mt6785.vendor_ramdisk \
     init.connectivity.rc \
+    init.insmod.mt6785.cfg \
+    init.insmod.sh \
+    init.mtkgki.rc \
     init.modem.rc \
     init.mt6785.rc \
     init.mt6785.power.rc \
