@@ -1,5 +1,6 @@
 # MTK platform .rc configure
 
+import /vendor/etc/init/hw/init.mtkgki.rc
 import /vendor/etc/init/hw/init.connectivity.rc
 import /vendor/etc/init/hw/init.mt6785.power.rc
 import /vendor/etc/init/hw/init.mt6785.usb.rc
