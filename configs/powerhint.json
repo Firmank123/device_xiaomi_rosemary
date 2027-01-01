@@ -288,7 +288,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "20"
+      "Value": "32"
     },
     {
       "PowerHint": "GAME",
@@ -304,7 +304,7 @@
       "PowerHint": "GAME",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "30"
+      "Value": "15"
     },
     {
       "PowerHint": "GAME",
@@ -322,13 +322,13 @@
       "PowerHint": "GAME_LOADING",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1500,
-      "Value": "9999999"
+      "Value": "1375000"
     },
     {
       "PowerHint": "GAME_LOADING",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 1500,
-      "Value": "9999999"
+      "Value": "1419000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
