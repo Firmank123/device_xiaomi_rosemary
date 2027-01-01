@@ -9,6 +9,7 @@ mtk_wdt.ko
 reboot-mode.ko
 syscon-reboot-mode.ko
 irq-dbg.ko
+gpio-shared-proxy.ko
 pinctrl-mtk-v2.ko
 pinctrl-mt6785.ko
 pinctrl-mtk-common-v2_debug.ko

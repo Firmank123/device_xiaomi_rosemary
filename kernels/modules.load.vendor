@@ -57,6 +57,7 @@ gamerotvechub.ko
 mtk_qos_legacy.ko
 mtk_gpu_hal.ko
 mtk_gpufreq_wrapper_legacy.ko
+mtk_gpufreq_mt6785.ko
 mtk_gpu_qos.ko
 ged.ko
 gmagrotvechub.ko
@@ -66,6 +67,7 @@ gyro_common.ko
 gyrohub.ko
 gz_irq_mod.ko
 trusted_mem.ko
+page_pool.ko
 mtk_sec_heap.ko
 gz_main_mod.ko
 gz_virtio_mod.ko
@@ -81,7 +83,6 @@ mali_mgm_mt6785_r49.ko
 mali_prot_alloc_mt6785_r49.ko
 mcdi.ko
 mdp_drv_mt6785.ko
-mtk_gpufreq_mt6785.ko
 thermal_monitor.ko
 mediatek_eem.ko
 mt6359p-accdet.ko

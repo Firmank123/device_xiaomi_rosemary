@@ -1,5 +1,6 @@
 6lowpan.ko
 8021q.ko
+netfs.ko
 9pnet.ko
 9pnet_fd.ko
 mii.ko
@@ -27,7 +28,6 @@ cdc_ether.ko
 cdc_ncm.ko
 cfg80211.ko
 tipc.ko
-diag.ko
 drm_display_helper.ko
 drm_dma_helper.ko
 usbserial.ko
@@ -45,6 +45,7 @@ l2tp_core.ko
 pppox.ko
 l2tp_ppp.ko
 libarc4.ko
+crc-ccitt.ko
 mac802154.ko
 macsec.ko
 nfc.ko
@@ -61,7 +62,6 @@ ppp_mppe.ko
 pps_core.ko
 pptp.ko
 ptp.ko
-ptp_kvm.ko
 r8152.ko
 r8153_ecm.ko
 regmap-ram.ko
@@ -80,8 +80,8 @@ virtio_pci_legacy_dev.ko
 virtio_pci_modern_dev.ko
 virtio_pci.ko
 vmw_vsock_virtio_transport.ko
+gpio-shared-proxy.ko
+gnss.ko
 wwan.ko
-xhci-pci-renesas.ko
-xhci-pci.ko
 zsmalloc.ko
 zram.ko
