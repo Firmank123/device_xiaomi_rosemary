@@ -2,8 +2,6 @@ irq-mtk-sysirq.ko
 timer-mediatek.ko
 mrdump.ko
 aee_aed.ko
-aee_hangdet.ko
-log_store.ko
 nvmem_mtk-devinfo.ko
 mtk_wdt.ko
 reboot-mode.ko
@@ -99,7 +97,6 @@ drm_dma_helper.ko
 mtk-afe-external.ko
 mediatek-drm.ko
 leds-mtk-disp.ko
-aee_rs.ko
 tp_common.ko
 lct_tp_grip_area.ko
 xiaomi_touch.ko

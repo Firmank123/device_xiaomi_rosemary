@@ -37,8 +37,6 @@ hidp.ko
 ieee802154.ko
 ieee802154_6lowpan.ko
 ieee802154_socket.ko
-kunit.ko
-iio-test-format.ko
 kfifo_buf.ko
 industrialio-triggered-buffer.ko
 l2tp_core.ko

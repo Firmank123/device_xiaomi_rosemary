@@ -86,7 +86,6 @@ mdp_drv_mt6785.ko
 thermal_monitor.ko
 mediatek_eem.ko
 mt6359p-accdet.ko
-mt63xx-debug.ko
 snd-soc-mt6359.ko
 mtk-scp-ultra.ko
 snd-soc-audiodsp-common.ko
