@@ -1,6 +1,8 @@
 # Dalvik
 dalvik.vm.minidebuginfo=false
 dalvik.vm.dex2oat-minidebuginfo=false
+dalvik.vm.madvise.vdexfile.size=33554432
+dalvik.vm.madvise.odexfile.size=33554432
 
 # Memory Management Daemon (ZRAM lz4 primary + zstd background recompression)
 mmd.zram.enabled=true
