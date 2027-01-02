@@ -219,7 +219,8 @@ PRODUCT_COPY_FILES += \
 # Dexpreopt
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     NexusLauncherRelease \
-    Settings
+    Settings \
+    SystemUI
 PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 
 # RIL
