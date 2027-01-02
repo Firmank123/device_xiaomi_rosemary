@@ -1,0 +1,1 @@
+allowxperm volte_imsm_93 self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;

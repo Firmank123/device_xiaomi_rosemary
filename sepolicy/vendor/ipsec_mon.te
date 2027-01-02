@@ -1,0 +1,2 @@
+allowxperm ipsec_mon self:netlink_xfrm_socket nlmsg { XFRM_MSG_NEWSA-XFRM_MSG_GETDEFAULT };
+allowxperm ipsec_mon self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
