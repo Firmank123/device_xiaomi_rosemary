@@ -57,4 +57,3 @@ vendor_dlkm                                          /vendor_dlkm          erofs
 /devices/platform/11240000.mmc*                      auto                  auto            defaults                                                                voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/soc/11201000.usb0/11200000.xhci*   auto                  auto            defaults                                                                voldmanaged=usbotg:auto
 
-/dev/block/zram0                                     none                  swap            defaults                                                                zramsize=75%

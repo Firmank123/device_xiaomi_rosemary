@@ -2,6 +2,14 @@
 dalvik.vm.minidebuginfo=false
 dalvik.vm.dex2oat-minidebuginfo=false
 
+# Memory Management Daemon (ZRAM lz4 primary + zstd background recompression)
+mmd.zram.enabled=true
+mmd.zram.comp_algorithm=lz4
+mmd.zram.size=75%
+mmd.zram.recompression.enabled=true
+mmd.zram.recompression.algorithm=zstd
+mmd.zram.writeback.enabled=false
+
 # FM Radio
 ro.fm.chip=0x6631
 ro.fm.band=1
