@@ -207,6 +207,7 @@ on enable-low-power
     write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/dirty_background_bytes 16777216
     write /proc/sys/vm/dirty_bytes 67108864
+    write /sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled never
     write /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled madvise
 
     write /proc/cpufreq/cpufreq_sched_disable 0
