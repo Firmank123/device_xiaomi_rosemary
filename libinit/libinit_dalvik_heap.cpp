@@ -83,6 +83,8 @@ void set_dalvik_heap() {
     property_override("dalvik.vm.background-dex2oat-threads", "4", true);
     property_override("dalvik.vm.background-dex2oat-cpu-set", "0,1,2,3", true);
     property_override("dalvik.vm.usap_pool_enabled", ram > GB(5) ? "true" : "false", true);
+    const char *madvise_size = ram > GB(7) ? "104857600" : (ram > GB(5) ? "67108864" : "33554432");
+    property_override("ro.vendor.dalvik.madvise_size", madvise_size, true);
     property_override("persist.device_config.activity_manager.max_cached_processes",
                       ram > GB(5) ? "48" : "32", true);
     property_override("persist.device_config.activity_manager.kill_bg_restricted_cached_idle",
