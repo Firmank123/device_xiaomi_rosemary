@@ -20,3 +20,6 @@ type vendor_disp_pq_data_file, data_file_type, file_type;
 type sysfs_touchpanel, sysfs_type, fs_type;
 
 type vendor_sysfs_display_idle, fs_type, sysfs_type;
+
+# VM compaction
+type vendor_proc_compaction_proactiveness, fs_type, proc_type;

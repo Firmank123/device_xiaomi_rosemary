@@ -23,3 +23,6 @@ allow vendor_init mtk_radio_device:lnk_file unlink;
 # Silence vendor_init mkdir attempts under /data/vendor_de (e.g. init.cccimdinit.rc);
 # system/sepolicy/private/vold.te neverallows non-vold writes to vendor_userdir_file.
 dontaudit vendor_init vendor_userdir_file:dir { add_name write };
+
+# Allow init.mt6785.power.rc to tune /proc/sys/vm/compaction_proactiveness
+allow vendor_init vendor_proc_compaction_proactiveness:file w_file_perms;
