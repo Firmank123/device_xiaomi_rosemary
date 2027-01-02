@@ -195,13 +195,18 @@ on enable-low-power
     write /sys/block/dm-63/queue/read_ahead_kb 128
     write /sys/block/dm-63/queue/iostats 0
 
-    # Reduce scheduler stats overhead and tune memory for 4GB RAM
+    # Reduce scheduler stats overhead and tune memory workflow for 4GB RAM
     write /proc/sys/kernel/sched_schedstats 0
+    write /sys/kernel/mm/lru_gen/enabled 0x0007
     write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /sys/kernel/mm/transparent_hugepage/defrag defer+madvise
     write /proc/sys/vm/compaction_proactiveness 8
+    write /proc/sys/vm/watermark_boost_factor 0
     write /proc/sys/vm/watermark_scale_factor 125
-    write /proc/sys/vm/swappiness 90
+    write /proc/sys/vm/swappiness 120
     write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/dirty_background_bytes 16777216
+    write /proc/sys/vm/dirty_bytes 67108864
     write /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled madvise
 
     write /proc/cpufreq/cpufreq_sched_disable 0

@@ -94,3 +94,5 @@ genfscon sysfs /devices/platform/mtkfb/graphics/fb0/idle_state u:object_r:vendor
 
 # VM compaction
 genfscon proc /sys/vm/compaction_proactiveness u:object_r:vendor_proc_compaction_proactiveness:s0
+genfscon proc /sys/vm/dirty_bytes u:object_r:proc_dirty:s0
+genfscon proc /sys/vm/dirty_background_bytes u:object_r:proc_dirty:s0
