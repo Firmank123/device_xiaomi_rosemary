@@ -42,10 +42,10 @@ on enable-low-power
     write /sys/devices/system/cpu/cpuidle/current_governor teo
 
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 4000
 
     # Enable UFS powersaving
     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 1
@@ -227,7 +227,7 @@ on enable-low-power
     # Configure clamps for standard task groups.
     # system-background
     # cap the max utilisation for system-background tasks to save power.
-    write /dev/cpuctl/system-background/cpu.uclamp.max 40
+    write /dev/cpuctl/system-background/cpu.uclamp.max 25
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
 
@@ -247,7 +247,7 @@ on enable-low-power
 
     # background
     # cap the max utilisation for background tasks to save power.
-    write /dev/cpuctl/background/cpu.uclamp.max 30
+    write /dev/cpuctl/background/cpu.uclamp.max 15
     write /dev/cpuctl/background/cpu.uclamp.min 0
     write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
 

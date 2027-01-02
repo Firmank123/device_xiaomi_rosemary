@@ -272,6 +272,7 @@ ro.surface_flinger.vsync_sf_event_phase_offset_ns=-10933333
 debug.sf.enable_transaction_tracing=false
 debug.renderengine.backend=skiaglthreaded
 debug.renderengine.kawase2_off_critical_path=true
+debug.hwui.use_hint_manager=true
 debug.sf.late_vsync_dispatch_immediate_wakeup=true
 debug.sf.enable_gl_backpressure=1
 debug.sf.predict_hwc_composition_strategy=0
