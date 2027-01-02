@@ -39,10 +39,10 @@ on enable-low-power
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
 
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 8000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 10000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 5000
 
     # Enable UFS powersaving
     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 1
@@ -91,6 +91,8 @@ on enable-low-power
     write /sys/block/dm-12/queue/iostats 0
     write /sys/block/dm-13/queue/read_ahead_kb 128
     write /sys/block/dm-13/queue/iostats 0
+    write /sys/block/dm-14/queue/read_ahead_kb 128
+    write /sys/block/dm-14/queue/iostats 0
     write /sys/block/dm-15/queue/read_ahead_kb 128
     write /sys/block/dm-15/queue/iostats 0
     write /sys/block/dm-16/queue/read_ahead_kb 128
@@ -99,8 +101,12 @@ on enable-low-power
     write /sys/block/dm-17/queue/iostats 0
     write /sys/block/dm-18/queue/read_ahead_kb 128
     write /sys/block/dm-18/queue/iostats 0
+    write /sys/block/dm-19/queue/read_ahead_kb 128
+    write /sys/block/dm-19/queue/iostats 0
     write /sys/block/dm-20/queue/read_ahead_kb 128
     write /sys/block/dm-20/queue/iostats 0
+    write /sys/block/dm-21/queue/read_ahead_kb 128
+    write /sys/block/dm-21/queue/iostats 0
     write /sys/block/dm-22/queue/read_ahead_kb 128
     write /sys/block/dm-22/queue/iostats 0
     write /sys/block/dm-23/queue/read_ahead_kb 128
@@ -111,6 +117,80 @@ on enable-low-power
     write /sys/block/dm-25/queue/iostats 0
     write /sys/block/dm-26/queue/read_ahead_kb 128
     write /sys/block/dm-26/queue/iostats 0
+    write /sys/block/dm-27/queue/read_ahead_kb 128
+    write /sys/block/dm-27/queue/iostats 0
+    write /sys/block/dm-28/queue/read_ahead_kb 128
+    write /sys/block/dm-28/queue/iostats 0
+    write /sys/block/dm-29/queue/read_ahead_kb 128
+    write /sys/block/dm-29/queue/iostats 0
+    write /sys/block/dm-30/queue/read_ahead_kb 128
+    write /sys/block/dm-30/queue/iostats 0
+    write /sys/block/dm-31/queue/read_ahead_kb 128
+    write /sys/block/dm-31/queue/iostats 0
+    write /sys/block/dm-32/queue/read_ahead_kb 128
+    write /sys/block/dm-32/queue/iostats 0
+    write /sys/block/dm-33/queue/read_ahead_kb 128
+    write /sys/block/dm-33/queue/iostats 0
+    write /sys/block/dm-34/queue/read_ahead_kb 128
+    write /sys/block/dm-34/queue/iostats 0
+    write /sys/block/dm-35/queue/read_ahead_kb 128
+    write /sys/block/dm-35/queue/iostats 0
+    write /sys/block/dm-36/queue/read_ahead_kb 128
+    write /sys/block/dm-36/queue/iostats 0
+    write /sys/block/dm-37/queue/read_ahead_kb 128
+    write /sys/block/dm-37/queue/iostats 0
+    write /sys/block/dm-38/queue/read_ahead_kb 128
+    write /sys/block/dm-38/queue/iostats 0
+    write /sys/block/dm-39/queue/read_ahead_kb 128
+    write /sys/block/dm-39/queue/iostats 0
+    write /sys/block/dm-40/queue/read_ahead_kb 128
+    write /sys/block/dm-40/queue/iostats 0
+    write /sys/block/dm-41/queue/read_ahead_kb 128
+    write /sys/block/dm-41/queue/iostats 0
+    write /sys/block/dm-42/queue/read_ahead_kb 128
+    write /sys/block/dm-42/queue/iostats 0
+    write /sys/block/dm-43/queue/read_ahead_kb 128
+    write /sys/block/dm-43/queue/iostats 0
+    write /sys/block/dm-44/queue/read_ahead_kb 128
+    write /sys/block/dm-44/queue/iostats 0
+    write /sys/block/dm-45/queue/read_ahead_kb 128
+    write /sys/block/dm-45/queue/iostats 0
+    write /sys/block/dm-46/queue/read_ahead_kb 128
+    write /sys/block/dm-46/queue/iostats 0
+    write /sys/block/dm-47/queue/read_ahead_kb 128
+    write /sys/block/dm-47/queue/iostats 0
+    write /sys/block/dm-48/queue/read_ahead_kb 128
+    write /sys/block/dm-48/queue/iostats 0
+    write /sys/block/dm-49/queue/read_ahead_kb 128
+    write /sys/block/dm-49/queue/iostats 0
+    write /sys/block/dm-50/queue/read_ahead_kb 128
+    write /sys/block/dm-50/queue/iostats 0
+    write /sys/block/dm-51/queue/read_ahead_kb 128
+    write /sys/block/dm-51/queue/iostats 0
+    write /sys/block/dm-52/queue/read_ahead_kb 128
+    write /sys/block/dm-52/queue/iostats 0
+    write /sys/block/dm-53/queue/read_ahead_kb 128
+    write /sys/block/dm-53/queue/iostats 0
+    write /sys/block/dm-54/queue/read_ahead_kb 128
+    write /sys/block/dm-54/queue/iostats 0
+    write /sys/block/dm-55/queue/read_ahead_kb 128
+    write /sys/block/dm-55/queue/iostats 0
+    write /sys/block/dm-56/queue/read_ahead_kb 128
+    write /sys/block/dm-56/queue/iostats 0
+    write /sys/block/dm-57/queue/read_ahead_kb 128
+    write /sys/block/dm-57/queue/iostats 0
+    write /sys/block/dm-58/queue/read_ahead_kb 128
+    write /sys/block/dm-58/queue/iostats 0
+    write /sys/block/dm-59/queue/read_ahead_kb 128
+    write /sys/block/dm-59/queue/iostats 0
+    write /sys/block/dm-60/queue/read_ahead_kb 128
+    write /sys/block/dm-60/queue/iostats 0
+    write /sys/block/dm-61/queue/read_ahead_kb 128
+    write /sys/block/dm-61/queue/iostats 0
+    write /sys/block/dm-62/queue/read_ahead_kb 128
+    write /sys/block/dm-62/queue/iostats 0
+    write /sys/block/dm-63/queue/read_ahead_kb 128
+    write /sys/block/dm-63/queue/iostats 0
 
     # Reduce scheduler stats overhead and tune memory for 4GB RAM
     write /proc/sys/kernel/sched_schedstats 0
@@ -118,6 +198,8 @@ on enable-low-power
     write /proc/sys/vm/compaction_proactiveness 8
     write /proc/sys/vm/watermark_scale_factor 125
     write /proc/sys/vm/swappiness 90
+    write /proc/sys/vm/page-cluster 0
+    write /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled madvise
 
     write /proc/cpufreq/cpufreq_sched_disable 0
 

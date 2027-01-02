@@ -26,3 +26,6 @@ dontaudit vendor_init vendor_userdir_file:dir { add_name write };
 
 # Allow init.mt6785.power.rc to tune /proc/sys/vm/compaction_proactiveness
 allow vendor_init vendor_proc_compaction_proactiveness:file w_file_perms;
+
+# Allow init.mt6785.power.rc to enable 64KB mTHP (ARM64 CONT-PTE)
+allow vendor_init sysfs_transparent_hugepage:file w_file_perms;
