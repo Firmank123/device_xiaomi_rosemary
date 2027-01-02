@@ -38,11 +38,14 @@ on enable-low-power
     # Configure governor settings for big cluster
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "sugov_ext"
 
+    # Use Timer Events Oriented (teo) cpuidle governor for deeper MCDI residency
+    write /sys/devices/system/cpu/cpuidle/current_governor teo
+
     # Configure scheduler up/down_rate_limit_us
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us 2000
     write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us 2000
 
     # Enable UFS powersaving
     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 1
