@@ -1,1 +1,2 @@
+allow bip self:netlink_route_socket nlmsg;
 allowxperm bip self:netlink_route_socket nlmsg { RTM_GETLINK unpriv_route_socket_nlmsgs };

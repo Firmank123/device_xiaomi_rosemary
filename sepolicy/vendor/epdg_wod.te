@@ -1,0 +1,2 @@
+allow epdg_wod self:netlink_xfrm_socket nlmsg;
+allowxperm epdg_wod self:netlink_xfrm_socket nlmsg { XFRM_MSG_NEWSA-XFRM_MSG_GETDEFAULT };

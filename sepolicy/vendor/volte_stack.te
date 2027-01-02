@@ -1,1 +1,2 @@
+allow volte_stack self:netlink_xfrm_socket nlmsg;
 allowxperm volte_stack self:netlink_xfrm_socket nlmsg { XFRM_MSG_NEWSA-XFRM_MSG_GETDEFAULT };
